@@ -235,7 +235,11 @@ def test_saved_experiment_has_no_leakage_and_preserves_original_artifacts():
     provenance = json.loads((folder / "provenance.json").read_text())
     assert provenance["source_results_sha256"] == correction.digest("data/evaluation/results.json")
     for path, expected_hash in provenance["protected_source_sha256"].items():
-        # The mixed-dataset extension versions the evaluator while preserving
-        # the exact evaluator used by the completed correction experiment.
-        checked_path = "docs/archive/evaluate-before-real275.py" if path == "evaluate.py" else path
+        # Verify the exact historical sources, archived when later features
+        # version a module. Frozen provenance and its expected hashes stay intact.
+        archived = {
+            "evaluate.py": "docs/archive/evaluate-before-real275.py",
+            "perception/localize.py": "docs/archive/localize-before-external-depth.py",
+        }
+        checked_path = archived.get(path, path)
         assert correction.digest(checked_path) == expected_hash

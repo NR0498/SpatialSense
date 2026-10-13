@@ -47,6 +47,12 @@ the predicted SAM mask. XYZ is the median back-projected visible surface,
 not the object center or a grasp target. The confidence is Grounding DINO's
 score, not calibrated distance accuracy.
 
+For aligned RGB-D input, pass `external_depth_map=depth_m` to `locate_object()`.
+It accepts an HxW floating-point optical-Z map in meters and skips Depth Anything
+while preserving detection, SAM and geometry. Omit it for the existing monocular
+path. See [the external-depth API guide](docs/external-depth.md) for units,
+alignment, invalid samples and the future Aurora adapter contract.
+
 ```bash
 python -m perception scene.jpg cup --intrinsics intrinsics.txt
 ```
@@ -156,3 +162,175 @@ After each stage or fix, update the consolidated checkpoint, current phase goal,
 
 Validation: 90 tests passed. The correction uses reference-based near/far routing and mixed reference definitions; it does not establish deployment or grasp accuracy.
 
+
+
+## Phase 2 active: PyBullet simulation
+
+Phase-one pipeline work is paused. See [phase-two setup and camera guide](docs/phase-02.md).
+Run `.venv-linux/bin/python -m control.sim.viewer` for the persistent interactive
+simulation, or `python -m control.sim.scene` for a fixed-camera RGB image.
+The official pinned SO-101
+URDF and meshes live in `control/sim/so101_urdf/`. Camera mount values are provisional.
+Dependency installation remains user-managed.
+
+
+### Fixed-camera RGB-D and real perception comparison
+
+```bash
+source .venv-linux/bin/activate
+python -m control.sim.compare_perception --no-display --output control/sim/runs/my-comparison-01
+```
+
+Use a fresh output path each time. This saves RGB, float32 metric depth (.npy),
+a depth visualization and comparison.json; it calls the public
+`perception.localize.locate_object()` with `the colored cube` and prints estimated
+XYZ versus PyBullet cube truth in matching camera coordinates. Default uses the
+aligned sim depth; add `--depth-source monocular` for learned-depth inference.
+Model assets are
+cached locally in `.cache/huggingface`; inference is offline by default.
+
+The first completed real run returned Z=1.627 m versus cube-center Z=1.073 m,
+a 0.553 m discrepancy. Integration works; this is not grasp-ready accuracy.
+See [phase-two results and commands](docs/phase-02.md).
+For sharper images, add `--width 1280 --height 960`; desktop GPU rendering uses
+`--gui --renderer opengl`. Shadows are enabled; the CLI still captures once.
+
+
+### Eye-to-hand calibration and Aurora930 Pro profile
+
+```bash
+python -m control.sim.calibrate_handeye --output control/sim/runs/my-handeye-01
+python -m control.sim.calibrate_handeye --camera-config control/sim/aurora930_pro.example.json --output control/sim/runs/my-aurora-handeye-01
+SPATIALSENSE_SUNRGBD_ROOT="$PWD/data/SUNRGBD" python -m pytest tests -q
+```
+
+The workflow detects a rendered gripper-tip ArUco marker at 12 articulated poses
+and calls cv2.calibrateHandEye with inverted gripper-to-base poses. See the
+[hand-eye calibration guide](docs/handeye-calibration.md) for frames, standalone
+solver commands, results and the difference between pixel reprojection and
+centimeter 3D alignment error. The camera mount is confirmed fixed and external; the Aurora
+profile remains approximate, with physical intrinsics/pose pending hardware.
+
+The depth audit isolates the earlier error to learned metric depth on this
+synthetic image (near-perfect mask, millimeter ray/render agreement). It does
+not fit a correction or change localize.py. The [dataset relocation guide](docs/dataset-paths.md)
+explains the implemented runtime-root override: 99 tests pass with it, and
+442 frozen files remain unchanged.
+
+
+### Current simulation: model target and additional-pose validation
+
+No physical camera is needed. Open the interactive simulation from the project root:
+
+```bash
+source .venv-linux/bin/activate
+python -m control.sim.viewer
+```
+
+In VS Code, select **SO-101: Interactive simulation** in Run and Debug and press
+F5 (uses `.venv-linux`). Click the simulation window to focus controls:
+
+- Left drag: orbit; right/middle drag: pan; +/-: zoom.
+- Arrow keys: orbit; WASD: pan; Q/E: down/up.
+- 1/R: reset; 2/3/4: top/front/side; 5: fixed sensor pose.
+- F: focus cube; G: focus model target; P: save HD screenshot; Esc: exit.
+
+The viewer opens a 1600x1000 OpenGL window with clearer materials, lighting,
+shadows, table grid/legs and a fixed external camera stand. Screenshots render at
+3200x2000 and downsample to 1600x1000. Add `--quality standard` for faster captures.
+See [the viewer guide](docs/simulation-viewer.md) for controls and troubleshooting.
+
+Default runs fresh detection/SAM with the aligned PyBullet metric depth from
+the same RGB-D capture. Use `--depth-source monocular` for fresh learned-depth
+inference or `--depth-source replay` for the old saved prediction. `--infer`
+remains compatible; fresh inference is now the default. Add
+`--headless` for saved output only. Run directories are automatically timestamped;
+an explicit `--output` must be fresh. The earlier `predict_scene --live` and
+`scene --gui` launches also remain interactive. Red is the cube, magenta is the model target
+transformed through solved camera-to-base calibration. The arm holds its initial
+pose while you inspect the localized surface target. The measured discrepancy
+to cube center is now 1.48 cm for the RGB-D branch, versus 55.05 cm in the saved
+raw monocular baseline. This is one scene, not general grasp accuracy.
+
+Twelve additional held-out poses give mean 3D corner alignment 0.709 cm at
+1280x960, versus 3.606 cm for the approximate 640x400 Aurora profile, without
+refitting calibration. Simulator K is known from its configured projection
+(fx=fy=461.036, cx=320, cy=240 for 640x480); physical measured intrinsics wait
+until hardware is connected. See [the updated calibration guide](docs/handeye-calibration.md).
+Full verification now passes 120 tests with the documented raw-data root override.
+OpenGL startup/navigation and the older scene GUI were also exercised on the desktop.
+
+The [depth accuracy diagnosis and plan](docs/depth-accuracy-plan.md) explains
+why the current model target falls below the table and ranks RGB-D, known-table
+geometry, calibrated monocular depth and model-training options. The main
+confirmed error is learned metric depth. The new optional external-depth branch
+bypasses that estimate; the learned model itself has not been corrected/trained.
+
+### Simulation target modes
+
+Fresh sim/viewer inference uses `grasp-center`: mask pixel centroid back-projected
+at median aligned depth. `locate_object()` defaults to `front-surface`, preserving
+dataset evaluation. Use `--target-mode front-surface` for the old sim target.
+The real-model grasp-center run has 1.480 cm cube-center error; bypassing solved
+calibration leaves 1.127 cm. This is a visible-surface target, not an estimated
+volume center. See [the target-mode guide](docs/grasp-center.md) for commands,
+calibration/definition separation and next steps. 126 tests pass.
+
+### RGB-D position/height evaluation
+
+Run `python -m control.sim.evaluate_rgbd --output control/sim/runs/rgbd-sweep-new`
+to evaluate 18 fixed positions/heights, with signed world XYZ and camera XYZ
+errors saved as CSV/Markdown. This runs only aligned depth with grasp-center.
+The completed sweep has mean 12.140 cm and worst 39.521 cm center error: detector
+selection of the table/pedestal dominates many scenes despite valid depth.
+See [the full labeled comparison](docs/rgbd-comparison.md) and
+[reproduction guide](docs/rgbd-sweep.md). Earlier monocular results are historical
+reference only, excluded from sweep statistics.
+
+The sim query is now `a red cube.` (previously `the colored cube.` after
+normalization). Detector thresholds remain 0.35/0.25. The prompt plus size gate is now evaluated in a separate paired rerun; the
+original 18-scene table retains its original results.
+See [all original detection confidences](docs/detection-query-audit.md).
+
+The sim now rejects oversized detections before segmentation/XYZ using image
+area and a 3.5 cm size prior with aligned depth/intrinsics. Missing physical-size
+evidence requests review. [Gate policy and replay results](docs/box-sanity.md):
+14 original oversized boxes rejected, four retained; this is rejection coverage,
+not a fresh accuracy claim. Dataset behavior remains unchanged.
+
+The identical-scene rerun returns 17/18 targets and rejects P14's table box.
+On those same 17 scenes, mean center error falls from 10.529 to 1.438 cm;
+maximum from 33.892 to 1.531 cm. [Paired full XYZ comparison](docs/rgbd-paired-comparison.md).
+
+P14 diagnosis: the gripper obscures 71.39% of its cube silhouette. Both DINO
+candidates above threshold are oversized (table/pedestal). See
+[the full candidate list and RGB comparison](docs/p14-candidates.md).
+
+The four-pose P14 occlusion sweep detects the cube at 19.76%, 39.82% and 55.16%
+occlusion; its score drops below 0.35 at 71.39%. This brackets the observed
+transition, not a universal cutoff. [Measured results and images](docs/p14-occlusion-sweep.md).
+
+### Motor-driven pick-and-lift benchmark
+
+```bash
+python -m control.sim.pick_lift --trials 20 --seed 20261013 --output control/sim/runs/pick-lift-new
+```
+
+Now executes perception, solved hand-eye, bounded IK, approach, descent, physical
+jaw closure and lift/hold in PyBullet. No cube attachment/teleport. Completed
+20 randomized positions: **18 successes (90%)**, 2 lift-IK rejections, 0 perception
+or executed-grasp failures. Success is sustained 5 cm lift for 1 second, not
+destination placement. [Methods and limits](docs/pick-lift-benchmark.md),
+[per-trial results](docs/pick-lift-results.md).
+
+### Step 5 recorded demonstration
+
+[Watch the pick-and-place video and see the success-rate table](docs/pick-and-place-video.md).
+The 20 randomized pick-and-lift trials achieved 18/20 (90%); the video separately
+demonstrates one physical transfer and release.
+
+### All 20 positions: full pick-and-place
+
+[Watch the all-trial video and full comparison table](docs/placement-random20.md).
+15/20 placements succeed (75%); the video also shows both reach rejections and
+all three placement misses. The original lift benchmark remains 18/20 (90%).

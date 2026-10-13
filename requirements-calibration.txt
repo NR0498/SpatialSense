@@ -1,0 +1,3 @@
+# Effective OpenCV version used by the verified ArUco/PnP/hand-eye runs.
+# Install dependencies yourself; existing working installations need no change.
+opencv-python-headless==4.13.0.92

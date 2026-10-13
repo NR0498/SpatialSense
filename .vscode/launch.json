@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "SO-101: Interactive simulation",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "control.sim.viewer",
+            "python": "${workspaceFolder}/.venv-linux/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}

@@ -1,0 +1,2 @@
+# Install into the existing WSL environment; inference dependencies stay pinned.
+pybullet==3.2.7

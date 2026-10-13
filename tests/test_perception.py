@@ -77,7 +77,7 @@ def install_stubs(monkeypatch, *, detections=None, mask=None, depth=None):
                 "mask_quality_score": 0.9}
     def get_depth(image):
         calls.append("depth")
-        # Only RGB is accepted: there is no ground-truth depth input.
+        # The default branch obtains learned depth from RGB only.
         return np.full((12, 12), 2.0) if depth is None else depth
     monkeypatch.setattr(localize, "detect_objects", detect)
     monkeypatch.setattr(localize, "segment_object", segment)
@@ -93,6 +93,61 @@ def test_complete_pipeline(monkeypatch):
     assert result["front_surface_distance_m"] == 2
     np.testing.assert_allclose(result["position_camera_m"], [0.01, 0.005, 2.0])
     assert result["confidence"] == 0.8
+
+
+def test_external_depth_matches_existing_pipeline_and_skips_depth_model(monkeypatch):
+    depth = np.full(IMAGE.shape[:2], 1.25, dtype=np.float32)
+    depth.flat[:4] = [0, -1, np.nan, np.inf]
+    calls = install_stubs(monkeypatch, depth=depth)
+    original = localize.locate_object(IMAGE, "cup", intrinsics=K)
+    calls.clear()
+    before = depth.copy()
+    depth.setflags(write=False)
+    def forbidden(image):
+        pytest.fail('External depth must not load or call Depth Anything')
+    monkeypatch.setattr(localize, 'get_depth', forbidden)
+    supplied = localize.locate_object(IMAGE, "cup", intrinsics=K, external_depth_map=depth)
+    assert calls == ['detect', 'segment']
+    assert supplied == original
+    assert supplied['valid_depth_count'] == 140
+    np.testing.assert_array_equal(depth, before)
+
+
+@pytest.mark.parametrize('shape', [(3, 3), (12, 12, 1), (144,)])
+def test_external_depth_must_match_rgb_without_resizing(monkeypatch, shape):
+    calls = install_stubs(monkeypatch)
+    with pytest.raises(ValueError, match='aligned'):
+        localize.locate_object(IMAGE, 'cup', intrinsics=K, external_depth_map=np.ones(shape))
+    assert calls == []
+
+
+@pytest.mark.parametrize('dtype', [np.uint16, np.bool_, np.complex64, object])
+def test_external_depth_rejects_nonfloating_units_or_values(monkeypatch, dtype):
+    calls = install_stubs(monkeypatch)
+    with pytest.raises(TypeError, match='meters'):
+        localize.locate_object(IMAGE, 'cup', intrinsics=K,
+                               external_depth_map=np.ones(IMAGE.shape[:2], dtype=dtype))
+    assert calls == []
+
+
+@pytest.mark.parametrize('invalid', [0, -1, np.nan, np.inf])
+def test_unusable_external_depth_does_not_fall_back_to_monocular(monkeypatch, invalid):
+    calls = install_stubs(monkeypatch)
+    result = localize.locate_object(IMAGE, 'cup', intrinsics=K,
+                                   external_depth_map=np.full(IMAGE.shape[:2], invalid, dtype=float))
+    assert calls == ['detect', 'segment']
+    assert result['status'] == 'insufficient_depth'
+    assert result['position_camera_m'] is None
+
+
+def test_external_depth_preserves_no_detection_and_empty_mask(monkeypatch):
+    depth = np.full(IMAGE.shape[:2], 1., dtype=np.float64)
+    calls = install_stubs(monkeypatch, detections=[])
+    assert localize.locate_object(IMAGE, 'cup', intrinsics=K, external_depth_map=depth)['status'] == 'no_detection'
+    assert calls == ['detect']
+    calls = install_stubs(monkeypatch, mask=np.zeros(IMAGE.shape[:2], dtype=bool))
+    assert localize.locate_object(IMAGE, 'cup', intrinsics=K, external_depth_map=depth)['status'] == 'empty_mask'
+    assert calls == ['detect', 'segment']
 
 
 def test_missing_intrinsics_rejected():
@@ -135,3 +190,50 @@ def test_deterministic_highest_confidence_selection(monkeypatch):
     ]
     install_stubs(monkeypatch, detections=detections)
     assert localize.locate_object(IMAGE, "cup", intrinsics=K)["box_xyxy"] == [0, 0, 11, 11]
+
+
+@pytest.mark.parametrize('origin', [0, 1])
+@pytest.mark.parametrize('external', [False, True])
+def test_grasp_center_centroid_and_median(monkeypatch, origin, external):
+    mask = np.zeros((12, 12), dtype=bool)
+    mask[:6, :8] = True
+    mask[6:10, :2] = True
+    depth = np.arange(1, 145, dtype=float).reshape(12, 12) / 100
+    depth[0, :8] = np.nan  # Holes affect depth, not the full mask centroid.
+    calls = install_stubs(monkeypatch, mask=mask, depth=depth)
+    k = dict(K, pixel_origin=origin)
+    result = localize.locate_object(IMAGE, 'cup', intrinsics=k,
+        external_depth_map=depth if external else None, target_mode='grasp-center')
+    z = np.median(depth[mask & np.isfinite(depth)])
+    # 56 mask pixels: sum u=172; sum v=180.
+    u, v = 172/56 + origin, 180/56 + origin
+    np.testing.assert_allclose(result['position_camera_m'], [(u-5)*z/100, (v-5)*z/200, z])
+    np.testing.assert_allclose(result['mask_centroid_uv'], [u, v])
+    assert result['median_depth_m'] == z
+    assert result['front_surface_distance_m'] < z
+    assert ('depth' in calls) is not external
+    default = localize.locate_object(IMAGE, 'cup', intrinsics=k, external_depth_map=depth)
+    explicit = localize.locate_object(IMAGE, 'cup', intrinsics=k, external_depth_map=depth,
+                                     target_mode='front-surface')
+    assert default == explicit
+    assert not np.allclose(default['position_camera_m'], result['position_camera_m'])
+
+
+def test_invalid_target_mode_before_inference(monkeypatch):
+    calls = install_stubs(monkeypatch)
+    with pytest.raises(ValueError, match='target_mode'):
+        localize.locate_object(IMAGE, 'cup', intrinsics=K, target_mode='center')
+    assert calls == []
+
+
+def test_error_breakdown_vectors():
+    from control.sim.predict_scene import target_error_breakdown
+    class IdentityCamera:
+        def camera_to_world(self, point):
+            return point
+    result = target_error_breakdown(IdentityCamera(), [1, 0, 0], [1, 2, 0], [0, 0, 0])
+    assert result['non_calibration_error_m'] == 1
+    assert result['calibration_displacement_m'] == 2
+    assert result['total_error_m'] == pytest.approx(np.sqrt(5))
+    np.testing.assert_allclose(np.array(result['non_calibration_error_world_m']) +
+                              result['calibration_displacement_world_m'], result['total_error_world_m'])

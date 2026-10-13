@@ -65,7 +65,11 @@ def main():
     write_json(root / "diagnostics.json", audit)
     protected = json.loads(Path("data/evaluation-corrected/provenance.json").read_text())["protected_source_sha256"]
     for path, expected in protected.items():
-        checked = "docs/archive/evaluate-before-real275.py" if path == "evaluate.py" else path
+        archived = {
+            "evaluate.py": "docs/archive/evaluate-before-real275.py",
+            "perception/localize.py": "docs/archive/localize-before-external-depth.py",
+        }
+        checked = archived.get(path, path)
         if sha256(checked) != expected:
             raise ValueError("Protected previous experiment changed: " + path)
     source_paths = ["evaluate.py", "perception/dataset_real275.py", "scripts/combined_report.py"] + [

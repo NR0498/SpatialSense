@@ -1,0 +1,21 @@
+{
+  "model": "Hiwonder Aurora930 Pro",
+  "status": "Fixed external mount confirmed. APPROXIMATE product-spec projection; physical pose/unit intrinsics NOT measured",
+  "camera": {
+    "width": 640, "height": 400, "fov": 51.0,
+    "eye": [0.65, -0.75, 1.35], "target": [0.15, 0.0, 0.77], "up": [0, 0, 1],
+    "near": 0.01, "far": 5.0
+  },
+  "intrinsics": null,
+  "distortion": [0, 0, 0, 0, 0],
+  "notes": [
+    "FOV is vertical degrees. Product page says RGB 640x400, HFOV 74 and VFOV 51; older manual says 71x46. Obtain actual K from this unit's active stream.",
+    "Replace intrinsics:null with {fx:...,fy:...,cx:...,cy:...} for measured rectified RGB intrinsics. Camera pose is a provisional fixed external mount, not final hardware layout.",
+    "User confirmed the camera will be fixed externally, separate from the robot. Eye-to-hand applies; physical placement will be measured later.",
+    "near/far are renderer clipping planes, not sensor working-range or accuracy claims."
+  ],
+  "sources": [
+    "https://www.hiwonder.com/products/aurora930-pro",
+    "https://docs.hiwonder.com/projects/Aurora930-Pro/en/latest/docs/1.Introduction_to_Depth_Camera.html"
+  ]
+}
