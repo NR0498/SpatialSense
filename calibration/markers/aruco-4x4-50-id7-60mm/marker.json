@@ -1,0 +1,11 @@
+{
+  "dictionary": "DICT_4X4_50",
+  "marker_id": 7,
+  "border_bits": 1,
+  "nominal_black_square_edge_mm": 60.0,
+  "white_margin_mm": 10,
+  "measured_black_square_edge_m": null,
+  "printing": "A4 Actual Size/100%; disable fit/shrink",
+  "pixel_density_dpi": 254,
+  "note": "Measure outside black edges excluding white margin; do not use nominal size as a physical measurement."
+}

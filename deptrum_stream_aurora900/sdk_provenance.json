@@ -1,0 +1,17 @@
+{
+  "source": "mentor SDK at /home/nr1000/Downloads/deptrum_driver",
+  "library_sha256": "1b2b90b5ca5a25444be9f2f026af80539d87148a9654c612dd9e633915b0bdda",
+  "files": {
+    "include/deptrum/aurora900_series.h": "65b52bc37425450c7693b74394c3e9a68a09aa453eaadc98cecd03f2b11c7ecf",
+    "include/deptrum/common_types.h": "b5c56775185ea01a876539cfdce06ad8b051a298258fd83c1947f57af4229bd3",
+    "include/deptrum/device.h": "196c0a540de10762db0b1af7224ed80a688eaca59be08f402337c9af62098a01",
+    "include/deptrum/record_playback.h": "912c33ba6d01a5f3b75faad530bf1e8f842ac39e7a6989b901d92cb6266a0162",
+    "include/deptrum/stream.h": "451523129a28167f7088f32e2be94a69625c64f485df14bb5c5093f11b2a56f4",
+    "include/deptrum/stream_types.h": "e045335cbaffd072cd8c83a5cf88596f5dc9ccf12090c36ccc92fc69e55c10c2",
+    "include/deptrum/stream_visualizer.h": "f71f3890eb4aee84716aa3d542f2dd86a6e35101eef4dc72e4ac2053f911fe63",
+    "include/functional/base.h": "d749b0464f5f2a06ef05dcc7694890a1127a9f41472153ed0ee88cc398f57ac7",
+    "include/functional/frame_rate_helper.h": "2c5fc4fc326b9d54ae9298b61a5a56afa8cd904dbb2314a4eb5c50c7cf8d6e5e",
+    "docs/Aurora900 Series SDK User Guide.pdf": "115a56c9612b3e528264c4cfcb903271254ed0841ae96c642de55160a3fbf0ad",
+    "RELEASE-AURORA900.md": "23a970fe456d663cd0f62f305d2543defaa9ed58577260065ccee15bcb2b1e3c"
+  }
+}

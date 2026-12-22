@@ -1,0 +1,24 @@
+{
+  "device": "Deptrum Aurora930 Pro",
+  "measured_at": "2026-10-16",
+  "source": "device GetCameraParameters via mentor-provided Deptrum native bridge",
+  "resolution": [640, 400],
+  "rgb_intrinsics": {
+    "fx": 416.17498779296875,
+    "fy": 417.0083312988281,
+    "cx": 335.504150390625,
+    "cy": 186.15208435058594
+  },
+  "depth_ir_intrinsics": {
+    "fx": 422.7284851074219,
+    "fy": 423.5379943847656,
+    "cx": 321.7560119628906,
+    "cy": 201.0885009765625
+  },
+  "distortion_coefficients": null,
+  "rgb_depth_extrinsic": null,
+  "rgb_depth_alignment_verified": false,
+  "depth_unit_scale_verified": false,
+  "camera_to_robot_transform": null,
+  "note": "These are unit-specific intrinsics reported by the physical camera, not the provisional simulator intrinsics. Do not use raw depth with RGB before registration and scale checks."
+}

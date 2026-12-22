@@ -1,0 +1,197 @@
+V-HACD V2.2
+Syntax: testVHACD [options] --input infile.obj --output outfile.obj --log logfile.txt
+
+Options:
+       --input                     Wavefront .obj input file name
+       --output                    VRML 2.0 output file name
+       --log                       Log file name
+       --resolution                Maximum number of voxels generated during the voxelization stage (default=100,000, range=10,000-16,000,000)
+       --depth                     Maximum number of clipping stages. During each split stage, parts with a concavity higher than the user defined threshold are clipped according the "best" clipping plane (default=20, range=1-32)
+       --concavity                 Maximum allowed concavity (default=0.0025, range=0.0-1.0)
+       --planeDownsampling         Controls the granularity of the search for the "best" clipping plane (default=4, range=1-16)
+       --convexhullDownsampling    Controls the precision of the convex-hull generation process during the clipping plane selection stage (default=4, range=1-16)
+       --alpha                     Controls the bias toward clipping along symmetry planes (default=0.05, range=0.0-1.0)
+       --beta                      Controls the bias toward clipping along revolution axes (default=0.05, range=0.0-1.0)
+       --gamma                     Controls the maximum allowed concavity during the merge stage (default=0.00125, range=0.0-1.0)
+       --delta                     Controls the bias toward maximaxing local concavity (default=0.05, range=0.0-1.0)
+       --pca                       Enable/disable normalizing the mesh before applying the convex decomposition (default=0, range={0,1})
+       --mode                      0: voxel-based approximate convex decomposition, 1: tetrahedron-based approximate convex decomposition (default=0, range={0,1})
+       --maxNumVerticesPerCH       Controls the maximum number of triangles per convex-hull (default=64, range=4-1024)
+       --minVolumePerCH            Controls the adaptive sampling of the generated convex-hulls (default=0.0001, range=0.0-0.01)
+       --convexhullApproximation   Enable/disable approximation when computing convex-hulls (default=1, range={0,1})
+       --oclAcceleration           Enable/disable OpenCL acceleration (default=0, range={0,1})
+       --oclPlatformID             OpenCL platform id (default=0, range=0-# OCL platforms)
+       --oclDeviceID               OpenCL device id (default=0, range=0-# OCL devices)
+       --help                      Print usage
+
+Examples:
+       testVHACD.exe --input bunny.obj --output bunny_acd.obj --log log.txt
+
++ OpenCL (OFF)
++ Parameters
+	 input                                       /run/media/nr1000/Windows-SSD/projects/spritle_software/3d-vision/control/sim/assets/gripper-collision/wrist_roll_follower_so101_v1-input.obj
+	 resolution                                  500000
+	 max. depth                                  20
+	 max. concavity                              0.001
+	 plane down-sampling                         4
+	 convex-hull down-sampling                   4
+	 alpha                                       0.05
+	 beta                                        0.05
+	 gamma                                       0.0005
+	 pca                                         0
+	 mode                                        0
+	 max. vertices per convex-hull               64
+	 min. volume to add vertices to convex-hulls 0.0001
+	 convex-hull approximation                   1
+	 OpenCL acceleration                         1
+	 OpenCL platform ID                          0
+	 OpenCL device ID                            0
+	 output                                      /run/media/nr1000/Windows-SSD/projects/spritle_software/3d-vision/control/sim/assets/gripper-collision/wrist_roll_follower_so101_v1.obj
+	 log                                         /run/media/nr1000/Windows-SSD/projects/spritle_software/3d-vision/control/sim/assets/gripper-collision/wrist_roll_follower_so101_v1.log
++ Load mesh
++ Voxelization
+	 dim = 64	-> 15563 voxels
+	 dim = 201	-> 428882 voxels
+	 time 0.104613s
++ Compute primitive set
+	 # primitives               428882
+	 # inside surface           350272
+	 # on surface               78610
+	 time 0.00527058s
++ Approximate Convex Decomposition
+	 Subdivision level 1
+	 -> Part[0] C  = 0.596025, E  = 0.0747851, VS = 78610, VI = 350272
+		 [Regular sampling] Number of clipping planes 108
+
+			 Best  0077 T=0.307399 C=0.272434 B=0.006166 S=0.028798 (0.0, 0.0, 1.0, -0.042)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0004 T=0.317954 C=0.282989 B=0.006166 S=0.028798 (0.0, 0.0, 1.0, -0.042)
+
+	 Subdivision level 2
+	 -> Part[0] C  = 0.270594, E  = 0.0579616, VS = 60926, VI = 263353
+		 [Regular sampling] Number of clipping planes 78
+
+			 Best  0063 T=0.197418 C=0.196900 B=0.000518 S=0.000000 (0.0, 0.0, 1.0, -0.013)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0004 T=0.198151 C=0.197633 B=0.000518 S=0.000000 (0.0, 0.0, 1.0, -0.013)
+
+	 -> Part[1] C  = 0.023772, E  = 0.0202408, VS = 21276, VI = 83327
+		 [Regular sampling] Number of clipping planes 57
+
+			 Best  0034 T=0.011910 C=0.010782 B=0.000012 S=0.001117 (0.0, 0.0, 1.0, -0.058)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0003 T=0.012061 C=0.010929 B=0.000014 S=0.001117 (0.0, 0.0, 1.0, -0.057)
+
+	 Subdivision level 3
+	 -> Part[0] C  = 0.0605207, E  = 0.0314476, VS = 33056, VI = 108774
+		 [Regular sampling] Number of clipping planes 64
+
+			 Best  0059 T=0.039890 C=0.036970 B=0.000334 S=0.002586 (0.0, 0.0, 1.0, -0.004)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0006 T=0.033985 C=0.031084 B=0.000316 S=0.002586 (0.0, 0.0, 1.0, -0.005)
+
+	 -> Part[1] C  = 0.138387, E  = 0.0331096, VS = 34803, VI = 147646
+		 [Regular sampling] Number of clipping planes 61
+
+			 Best  0028 T=0.094085 C=0.087193 B=0.000717 S=0.006176 (0.0, 1.0, 0.0, 0.016)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0005 T=0.097027 C=0.090160 B=0.000691 S=0.006176 (0.0, 1.0, 0.0, 0.015)
+
+	 -> Part[2] C  = 0.0034468, E  = 0.0090958, VS = 9561, VI = 36349
+	 -> Part[3] C  = 0.00841675, E  = 0.0131818, VS = 13856, VI = 44837
+	 Subdivision level 4
+	 -> Part[0] C  = 0.00986136, E  = 0.00652812, VS = 6862, VI = 8651
+		 [Regular sampling] Number of clipping planes 35
+
+			 Best  0027 T=0.004485 C=0.004478 B=0.000006 S=0.000000 (0.0, 1.0, 0.0, -0.013)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0002 T=0.004622 C=0.004615 B=0.000006 S=0.000000 (0.0, 1.0, 0.0, -0.012)
+
+	 -> Part[1] C  = 0.0213718, E  = 0.0269649, VS = 28344, VI = 97973
+	 -> Part[2] C  = 0.0137174, E  = 0.0120374, VS = 12653, VI = 25537
+		 [Regular sampling] Number of clipping planes 42
+
+			 Best  0004 T=0.008993 C=0.008831 B=0.000023 S=0.000139 (1.0, 0.0, 0.0, 0.025)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0004 T=0.009038 C=0.008877 B=0.000023 S=0.000139 (1.0, 0.0, 0.0, 0.025)
+
+	 -> Part[3] C  = 0.0774524, E  = 0.024285, VS = 25527, VI = 118732
+		 [Regular sampling] Number of clipping planes 52
+
+			 Best  0033 T=0.049858 C=0.045947 B=0.000330 S=0.003581 (0.0, 1.0, 0.0, -0.015)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0004 T=0.049863 C=0.045951 B=0.000330 S=0.003581 (0.0, 1.0, 0.0, -0.015)
+
+	 Subdivision level 5
+	 -> Part[0] C  = 0.00498977, E  = 0.00605626, VS = 6366, VI = 8345
+	 -> Part[1] C  = 6.75786e-05, E  = 0.000471867, VS = 496, VI = 306
+	 -> Part[2] C  = 3.19932e-05, E  = 0.00158113, VS = 1662, VI = 0
+	 -> Part[3] C  = 0.00888287, E  = 0.0104562, VS = 10991, VI = 25537
+	 -> Part[4] C  = 0.0358074, E  = 0.0185217, VS = 19469, VI = 97937
+		 [Regular sampling] Number of clipping planes 44
+
+			 Best  0041 T=0.013475 C=0.013369 B=0.000107 S=0.000000 (0.0, 0.0, 1.0, -0.037)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0004 T=0.013481 C=0.013374 B=0.000107 S=0.000000 (0.0, 0.0, 1.0, -0.037)
+
+	 -> Part[5] C  = 0.0101377, E  = 0.00894549, VS = 9403, VI = 17450
+		 [Regular sampling] Number of clipping planes 37
+
+			 Best  0004 T=0.005056 C=0.005045 B=0.000011 S=0.000000 (1.0, 0.0, 0.0, 0.025)
+
+		 [Refining] Number of clipping planes 9
+
+			 Best  0006 T=0.004963 C=0.004952 B=0.000011 S=0.000000 (1.0, 0.0, 0.0, 0.024)
+
+	 Subdivision level 6
+	 -> Part[0] C  = 0.00902563, E  = 0.0141217, VS = 14844, VI = 75456
+	 -> Part[1] C  = 0.00431427, E  = 0.00826432, VS = 8687, VI = 18419
+	 -> Part[2] C  = 4.07657e-05, E  = 0.00175808, VS = 1848, VI = 0
+	 -> Part[3] C  = 0.00494271, E  = 0.0071874, VS = 7555, VI = 17450
++ Generate 11 convex-hulls 
+	 time 2.80943s
++ Merge Convex Hulls
+	 time 0.00582826s
++ Simplify 11 convex-hulls 
+		 Simplify CH[00000] 65 V, 126 T
+		 Simplify CH[00001] 187 V, 370 T
+		 Simplify CH[00002] 191 V, 378 T
+		 Simplify CH[00003] 56 V, 108 T
+		 Simplify CH[00004] 30 V, 56 T
+		 Simplify CH[00005] 14 V, 24 T
+		 Simplify CH[00006] 57 V, 110 T
+		 Simplify CH[00007] 12 V, 20 T
+		 Simplify CH[00008] 41 V, 78 T
+		 Simplify CH[00009] 13 V, 22 T
+		 Simplify CH[00010] 72 V, 140 T
+	 time 0.00491675s
++ Generate output: 11 convex-hulls 
+	 CH[00000] 32 V, 60 T
+	 CH[00001] 56 V, 108 T
+	 CH[00002] 64 V, 124 T
+	 CH[00003] 34 V, 64 T
+	 CH[00004] 10 V, 16 T
+	 CH[00005] 10 V, 16 T
+	 CH[00006] 32 V, 60 T
+	 CH[00007] 12 V, 20 T
+	 CH[00008] 21 V, 38 T
+	 CH[00009] 10 V, 16 T
+	 CH[00010] 31 V, 58 T

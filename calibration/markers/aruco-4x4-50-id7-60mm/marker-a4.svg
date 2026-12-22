@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect width="210" height="297" fill="white"/>
+<rect x="75.00000000" y="60.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="85.00000000" y="60.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="95.00000000" y="60.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="105.00000000" y="60.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="115.00000000" y="60.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="125.00000000" y="60.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="75.00000000" y="70.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="105.00000000" y="70.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="115.00000000" y="70.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="125.00000000" y="70.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="75.00000000" y="80.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="85.00000000" y="80.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="105.00000000" y="80.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="115.00000000" y="80.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="125.00000000" y="80.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="75.00000000" y="90.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="125.00000000" y="90.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="75.00000000" y="100.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="85.00000000" y="100.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="95.00000000" y="100.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="115.00000000" y="100.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="125.00000000" y="100.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="75.00000000" y="110.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="85.00000000" y="110.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="95.00000000" y="110.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="105.00000000" y="110.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="115.00000000" y="110.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<rect x="125.00000000" y="110.00000000" width="10.00000000" height="10.00000000" fill="black"/>
+<text x="15" y="23" font-family="sans-serif" font-size="3">SO-101 hand-eye calibration marker</text>
+<text x="15" y="32" font-family="sans-serif" font-size="3">ArUco DICT_4X4_50 | ID 7</text>
+<text x="15" y="41" font-family="sans-serif" font-size="3">Print Actual Size / 100% - disable Fit to page.</text>
+<text x="15" y="156" font-family="sans-serif" font-size="3">Nominal BLACK square edge: 60 mm; white margin excluded.</text>
+<text x="15" y="166" font-family="sans-serif" font-size="3">Measure BOTH black edges after printing. Use the actual size.</text>
+<text x="15" y="176" font-family="sans-serif" font-size="3">Convert measured millimeters to meters: mm / 1000.</text>
+<text x="15" y="186" font-family="sans-serif" font-size="3">If horizontal/vertical sizes differ, reprint without distortion.</text>
+<text x="15" y="199" font-family="sans-serif" font-size="3">Glue flat to lightweight rigid card. Keep the white margin.</text>
+<text x="15" y="209" font-family="sans-serif" font-size="3">Fix rigidly to gripper/wrist; avoid jaws and collision paths.</text>
+<text x="15" y="241" font-family="sans-serif" font-size="3">Scale check above: 100 mm. Measure it with a ruler.</text>
+<text x="15" y="253" font-family="sans-serif" font-size="3">Measured black edge: ______ mm = ______ m</text>
+<text x="15" y="266" font-family="sans-serif" font-size="3">Nominal file size is NOT a measured calibration input.</text>
+<text x="15" y="278" font-family="sans-serif" font-size="3">Keep the final camera mount and marker attachment fixed.</text>
+<path d="M55 225H155 M55 222V228 M155 222V228" stroke="black" stroke-width="0.4"/>
+</svg>

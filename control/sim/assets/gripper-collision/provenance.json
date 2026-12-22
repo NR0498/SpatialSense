@@ -1,0 +1,36 @@
+{
+  "parameters": {
+    "resolution": 500000,
+    "depth": 20,
+    "concavity": 0.001,
+    "planeDownsampling": 4,
+    "convexhullDownsampling": 4,
+    "maxNumVerticesPerCH": 64,
+    "minVolumePerCH": 0.0001
+  },
+  "pybullet_api_version": 202010061,
+  "scope": "Derived collision-only convex decomposition of official jaw meshes; original visuals/inertia/joints preserved.",
+  "sources": {
+    "wrist_roll_follower_so101_v1": {
+      "sha256": "4b17b410a12d64ec39554abc3e8054d8a97384b2dc4a8d95a5ecb2a93670f5f4",
+      "triangles": 28796
+    },
+    "moving_jaw_so101_v1": {
+      "sha256": "785a9dded2f474bc1d869e0d3dae398a3dcd9c0c345640040472210d2861fa9d",
+      "triangles": 28270
+    }
+  },
+  "outputs": {
+    "wrist_roll_follower_so101_v1": {
+      "sha256": "ef1d864c80691cb3160dcceebd39ec17d131d7fc4b0363e84512416d5db47161",
+      "hulls": 11
+    },
+    "moving_jaw_so101_v1": {
+      "sha256": "e9a15576a5834bfee81641c84029e51567c58e2619a488cabbe557102e59a060",
+      "hulls": 8
+    }
+  },
+  "urdf_source_sha256": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c",
+  "generator_sha256": "c904d9e23f053c7c521e05c708a1f121f12a6b6007524fd3145a1753f123f42c",
+  "derived_urdf_sha256": "23e6a4ac90fdcacdbcc8363a72d60242252bfd0d4c4812b2f7b076dbc0401ec3"
+}

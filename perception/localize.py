@@ -11,7 +11,7 @@ from .geometry import (
 
 
 def locate_object(image, text_query, *, intrinsics, external_depth_map=None,
-                  target_mode="front-surface", box_sanity=None):
+                  target_mode="front-surface", box_sanity=None, return_mask=False):
     """Locate the highest-confidence query match using RGB and real intrinsics.
 
     XYZ is a representative visible-surface point (coordinate-wise median),
@@ -32,6 +32,9 @@ def locate_object(image, text_query, *, intrinsics, external_depth_map=None,
     It replaces only get_depth; no resizing, registration or unit conversion is
     performed here. Nonfinite/nonpositive samples use the existing invalid-depth
     filtering. With None, Depth Anything V2 runs as before. Input is not mutated.
+
+    return_mask=True includes SAM's boolean mask for downstream grasp planning.
+    The default result stays JSON-compatible and unchanged for dataset callers.
     """
     if box_sanity is not None and not isinstance(box_sanity, BoxSanityConfig):
         raise TypeError("box_sanity must be a BoxSanityConfig or None")
@@ -56,6 +59,8 @@ def locate_object(image, text_query, *, intrinsics, external_depth_map=None,
         "coordinate_frame": "camera_optical", "units": "meters",
     }
     detections = detect_objects(image, text_query)
+    if return_mask:
+        result["detections"] = detections
     if not detections:
         return result
     selected = sorted(detections, key=lambda d: (-d["confidence"], *d["box_xyxy"]))[0]
@@ -73,6 +78,8 @@ def locate_object(image, text_query, *, intrinsics, external_depth_map=None,
     if mask.shape != image.shape[:2] or mask.dtype != bool:
         raise ValueError("SAM returned a misaligned or non-boolean mask")
     result["mask_quality_score"] = segmented["mask_quality_score"]
+    if return_mask:
+        result["mask"] = mask.copy()
     if not mask.any():
         result["status"] = "empty_mask"
         return result

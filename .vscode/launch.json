@@ -2,6 +2,26 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Aurora930: Live RGB-D camera",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "scripts.live_aurora930",
+            "python": "${workspaceFolder}/.venv-linux/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Aurora930: Paired RGB-D diagnostic",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "scripts.test_aurora930_rgbd",
+            "python": "${workspaceFolder}/.venv-linux/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
             "name": "SO-101: Interactive simulation",
             "type": "debugpy",
             "request": "launch",
@@ -10,6 +30,62 @@
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "justMyCode": true
+        },
+        {
+            "name": "SO-101: Random pick-and-place video",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "control.sim.random_demo",
+            "python": "${workspaceFolder}/.venv-linux/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "SO-101: Hardware readiness (no motion)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "control.robot",
+            "python": "${workspaceFolder}/.venv-linux/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "doctor",
+                "--profile",
+                "calibration/so101-hardware.json"
+            ],
+            "justMyCode": true
+        },
+        {
+            "name": "SO-101: Saved RGB-D prompt inspection (no motion)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "control.robot",
+            "python": "${workspaceFolder}/.venv-linux/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "inspect",
+                "--capture",
+                "${input:robotCaptureFolder}",
+                "--prompt",
+                "${input:robotObjectPrompt}"
+            ],
+            "justMyCode": true
+        }
+    ],
+    "inputs": [
+        {
+            "id": "robotCaptureFolder",
+            "type": "promptString",
+            "description": "Saved RGB-D capture directory",
+            "default": "data/camera/aurora930/20261016T090901252009Z-rgbd-test"
+        },
+        {
+            "id": "robotObjectPrompt",
+            "type": "promptString",
+            "description": "Object or pick-and-place prompt",
+            "default": "Pick up the red cube and put it in the tray"
         }
     ]
 }

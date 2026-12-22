@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpatialSense Studio — Zero-Shot 3D Vision, Qwen VLM &amp; Multi-Robot Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">S3</div>
+      <div>
+        <h1>SpatialSense Studio <span class="pill violet"><span class="dot pulse"></span>v2.6 VLM</span></h1>
+        <div class="brand-sub">Zero-Shot 3D Vision · Qwen2.5-VL + SpatialSenseNet v2 · 4-Robot 3D Studio</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Primary workspace views">
+      <span class="nav-slider" aria-hidden="true"></span>
+      <button class="nav-tab active" role="tab" aria-selected="true" aria-controls="tab-overview" data-tab="overview">Overview</button>
+      <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-vision" data-tab="vision">Vision Studio</button>
+      <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-simulation" data-tab="simulation">3D Robot Sim</button>
+      <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-benchmarks" data-tab="benchmarks">Model &amp; Benchmarks</button>
+      <button class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-connect" data-tab="connect">Hardware &amp; Commissioning</button>
+    </nav>
+
+    <div class="status-pills">
+      <span class="pill violet" id="apiModePill"><span class="dot pulse"></span>Connecting...</span>
+      <span class="pill emerald" id="dbStatusPill">DB: Active</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Executive Engineering Overview</h2>
+          <p>Zero-shot language-to-3D tabletop perception, retrained PyTorch grasp prediction (97.89%), Qwen2.5-VL multimodal reasoning, 4-robot 3D simulation &amp; physical commissioning.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="switchTab('vision')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>
+            Open Vision Studio
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <button class="btn" onclick="switchTab('simulation')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            Launch 4-Robot 3D Sim
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="overviewKpis"></div>
+
+      <div class="grid-4">
+        <button class="launch-card" onclick="switchTab('vision')">
+          <span class="launch-card-inner">
+            <strong>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              Vision Studio (Image + Qwen VLM)
+            </strong>
+            <span>Standalone image upload &amp; sample prompts with real-time 5-stage VLM + depth calibration trace.</span>
+          </span>
+        </button>
+        <button class="launch-card" onclick="switchTab('simulation')">
+          <span class="launch-card-inner">
+            <strong>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              4-Robot 3D Studio
+            </strong>
+            <span>SO-101, UR5e, Franka FR3 &amp; SCARA-400 with Auto-Sort, Stacking, Occlusion &amp; glowing TCP trails.</span>
+          </span>
+        </button>
+        <button class="launch-card" onclick="switchTab('benchmarks')">
+          <span class="launch-card-inner">
+            <strong>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/></svg>
+              Model &amp; Benchmarks Hub
+            </strong>
+            <span>Unified sub-pages: SpatialSenseNet v2 (PyTorch), Phase 2 27/28, 1,128 datasets &amp; Phase 1 real scenes.</span>
+          </span>
+        </button>
+        <button class="launch-card" onclick="switchTab('connect')">
+          <span class="launch-card-inner">
+            <strong>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+              Hardware &amp; Commissioning
+            </strong>
+            <span>Live robot connect (Web Serial / ROS 2 / Loopback), VLM hardware planner, Aurora930 &amp; SO-101 audit.</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-title">
+          <span>Six-Stage Accountable Language-to-Manipulation Pipeline</span>
+          <span class="pill violet">Click any stage to inspect engineering diagnostics</span>
+        </div>
+        <div class="card-sub">Every failure in SpatialSense was isolated to a specific stage—separating learned metric-depth drift, oversized boxes, calibration residuals, and jaw collision geometry.</div>
+        <div class="pipeline-flow" id="pipelineFlow"></div>
+        <div class="pipe-detail" id="pipelineDetail"></div>
+      </div>
+
+      <div class="grid-12">
+        <div class="card">
+          <div class="card-title">
+            <span>Engineering Milestone Trajectory</span>
+            <span class="pill violet">Verified Runs</span>
+          </div>
+          <div class="card-sub">Progression from monocular baseline (17.5% ≤10%) to compound-jaw paired validation (27/28 = 96.4%) and retrained PyTorch v2 model (97.9% held-out).</div>
+          <div class="chart-box" id="milestoneChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Simulation Proof vs. Physical Readiness Matrix</span>
+            <span class="pill amber">Strict Separation</span>
+          </div>
+          <div class="card-sub">Clear distinction between validated simulator milestones and gated physical hardware commissioning.</div>
+          <div class="table-wrap" style="max-height: 295px;">
+            <table>
+              <thead><tr><th>Capability</th><th>Simulation / AI</th><th>Physical HW</th></tr></thead>
+              <tbody id="readinessMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STANDALONE VISION STUDIO ==================== -->
+    <section id="tab-vision" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Vision Studio — Standalone Image &amp; Free VLM Scene Analyzer</h2>
+          <p>Upload any photo or pick a sample scene, choose a prompt, and watch the live 5-stage Qwen2.5-VL / Gemini + SpatialSense 3D pipeline extract objects, depth &amp; spatial details.</p>
+        </div>
+        <div class="btn-row">
+          <span class="pill violet" id="visionDbBadge">DB: Ready</span>
+          <button class="btn primary" id="btnSaveInspection">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Analysis to DB
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-12">
+        <div class="card">
+          <div class="dropzone" id="visionDropzone">
+            <input type="file" id="visionFileInput" accept="image/*" style="display:none" />
+            <span class="dropzone-title">
+              <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              Drag &amp; Drop Any Image Here — or Click to Upload (JPG / PNG / WebP)
+            </span>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Standalone visual intelligence: works instantly offline with zero key, or plug in a free Qwen2.5-VL / Gemini API key for full VLM reasoning.</div>
+          </div>
+
+          <div class="ctrl-label"><span>Live 5-Stage VLM + SpatialSense Pipeline Execution</span><span class="mono">Real-Time Trace</span></div>
+          <div class="vlm-trace-strip" id="visionVlmTrace">
+            <div class="vlm-step" data-vstep="0"><strong>1. Ingest</strong><span>Ready</span></div>
+            <div class="vlm-step" data-vstep="1"><strong>2. VLM Reason</strong><span>Qwen / Local</span></div>
+            <div class="vlm-step" data-vstep="2"><strong>3. DINO + Gate</strong><span>Boxes</span></div>
+            <div class="vlm-step" data-vstep="3"><strong>4. SAM + Depth</strong><span>Calib v2</span></div>
+            <div class="vlm-step" data-vstep="4"><strong>5. 3D Report</strong><span>Details</span></div>
+          </div>
+
+          <div class="ctrl-label"><span>Curated Sample Images (1-Click Load)</span><span class="mono">4 Verified Scenes</span></div>
+          <div class="sample-thumb-row" id="visionSampleScenes"></div>
+
+          <div class="vision-canvas-grid">
+            <div class="vision-frame">
+              <div class="inset-header"><span>ANNOTATED DETECTION + SAM MASK OVERLAY</span><span class="mono">DINO + SAM</span></div>
+              <canvas id="visionInputCanvas" width="560" height="340"></canvas>
+            </div>
+            <div class="vision-frame">
+              <div class="inset-header"><span>ESTIMATED OPTICAL DEPTH MAP</span><span class="mono">Metric Z</span></div>
+              <canvas id="visionDepthCanvas" width="380" height="340"></canvas>
+            </div>
+          </div>
+
+          <div id="visionDetailsPanel"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Prompt &amp; Free VLM Configuration</span><span class="pill violet">Qwen2.5-VL / Gemini / Local</span></div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Ask Anything About the Image</span><span class="mono">Zero-Shot Prompt</span></div>
+            <div style="display:flex;gap:8px;">
+              <input class="input" id="visionPromptInput" value="a red cube." />
+              <button class="btn primary" id="btnAnalyzeImage">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>
+                Analyze Scene
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Sample Prompts (Click to Run)</span></div>
+            <div class="btn-row" id="visionPromptChips"></div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Vision-Language Model (Free Tier Supported)</span><span class="mono">Optional Free Key</span></div>
+            <select class="select" id="visionVlmProvider" style="margin-bottom:8px;">
+              <option value="local">Built-in SpatialSense v2 Engine (Zero-Key Instant)</option>
+              <option value="qwen_openrouter">Qwen2.5-VL-72B Instruct (OpenRouter Free Key)</option>
+              <option value="qwen_hf">Qwen2.5-VL-7B Instruct (HuggingFace Free Token)</option>
+              <option value="gemini_free">Google Gemini 2.5 Flash (Google AI Studio Free Key)</option>
+            </select>
+            <input class="input" type="password" id="visionApiKey" placeholder="Optional free API key (saved locally in browser only)..." />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Depth Calibration Mode</span></div>
+            <select class="select" id="visionDepthSource">
+              <option value="rgbd">Aligned RGB-D + SpatialSenseNet v2</option>
+              <option value="monocular">Monocular + DepthCalibrationNet v2</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group" style="margin-bottom:0;">
+            <div class="ctrl-label"><span>Saved Vision Analyses (DB History)</span><span class="mono">/api/inspections</span></div>
+            <div class="table-wrap" style="max-height:265px;">
+              <table>
+                <thead><tr><th>Image</th><th>Prompt</th><th>Cal Z</th><th>Conf</th><th>Engine</th></tr></thead>
+                <tbody id="visionHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ADVANCED 4-ROBOT 3D SIM ==================== -->
+    <section id="tab-simulation" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Advanced Multi-Robot 3D Tabletop Simulation Studio</h2>
+          <p>Switch live between 4 robot arms (SO-101, UR5e, Franka FR3, SCARA-400), pick visual sample scenes, run Auto-Sort &amp; Stacking prompts &amp; trace 3D TCP paths.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnRunCycle">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            Execute Prompt
+          </button>
+          <button class="btn" id="btnRandomize">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" x2="21" y1="20" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" x2="21" y1="15" y2="21"/><line x1="4" x2="9" y1="4" y2="9"/></svg>
+            Randomize
+          </button>
+          <button class="btn" id="btnBatchEval">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            10-Trial Batch
+          </button>
+          <button class="btn" id="btnResetSim">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="robot-cards" id="simRobotCards"></div>
+
+      <div class="sim-layout">
+        <div>
+          <div class="viewport-wrap">
+            <canvas id="simCanvas" width="960" height="540"></canvas>
+            <div class="viewport-hud-top">
+              <div class="hud-badge" id="simHudStatus">STAGE: IDLE · READY FOR PROMPT</div>
+              <div class="hud-badge" id="simHudMetrics">TCP: --</div>
+            </div>
+            <div class="viewport-hud-bottom">
+              <div class="hud-badge">Drag: Orbit · Scroll: Zoom · Orchid Trail: TCP Trajectory · Magenta: Model Target</div>
+              <div class="hud-badge" id="simHudOutcome">OUTCOME: STANDBY</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;">
+            <div class="btn-row">
+              <span style="font-size:11.5px;color:var(--text-muted);align-self:center;">Camera:</span>
+              <button class="btn sm" data-camview="iso">Isometric</button>
+              <button class="btn sm" data-camview="top">Top-Down</button>
+              <button class="btn sm" data-camview="side">Side Profile</button>
+              <button class="btn sm" data-camview="sensor">Sensor POV</button>
+            </div>
+            <div class="btn-row">
+              <span style="font-size:11.5px;color:var(--text-muted);align-self:center;">Speed:</span>
+              <button class="btn sm" data-speed="0.6">0.6×</button>
+              <button class="btn sm active-toggle" data-speed="1">1×</button>
+              <button class="btn sm" data-speed="2">2×</button>
+            </div>
+          </div>
+
+          <div class="sim-stage-strip" id="simStageStrip">
+            <div class="stage-pill" data-stage="0">1. Perceive</div>
+            <div class="stage-pill" data-stage="1">2. Box Gate</div>
+            <div class="stage-pill" data-stage="2">3. Hand-Eye</div>
+            <div class="stage-pill" data-stage="3">4. Robot IK</div>
+            <div class="stage-pill" data-stage="4">5. Grasp &amp; Lift</div>
+            <div class="stage-pill" data-stage="5">6. Place / Stack</div>
+          </div>
+
+          <div class="sensor-insets">
+            <div class="inset-box">
+              <div class="inset-header"><span>FIXED CAMERA RGB + DINO/SAM</span><span id="insetDinoLabel">640×480</span></div>
+              <canvas id="camRgbCanvas" width="320" height="150"></canvas>
+            </div>
+            <div class="inset-box">
+              <div class="inset-header"><span>ALIGNED METRIC DEPTH (OPTICAL Z)</span><span id="insetDepthLabel">Z: --</span></div>
+              <canvas id="camDepthCanvas" width="320" height="150"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Simulation Controls &amp; Sample Scenes</span><span class="pill violet">Live 60 FPS</span></div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Task Prompt</span><span class="mono">Language Planner</span></div>
+            <input class="input" id="simPrompt" value="sort all objects into drop tray" />
+            <div class="btn-row" style="margin-top: 6px;">
+              <button class="btn sm prompt-chip" data-preset="clutter_4" data-prompt="sort all objects into drop tray">Auto-Sort All (4)</button>
+              <button class="btn sm prompt-chip" data-preset="stack_task" data-prompt="stack red cube on large blue cube">Stack Red on Blue</button>
+              <button class="btn sm prompt-chip" data-preset="single_red" data-prompt="a red cube.">Single Red Cube</button>
+              <button class="btn sm prompt-chip" data-preset="clutter_4" data-prompt="pick green cylinder avoiding obstacles">Obstacle Arc</button>
+              <button class="btn sm prompt-chip" data-preset="occlusion_p14" data-prompt="locate occluded cube behind cylinder">P14 Occlusion</button>
+              <button class="btn sm prompt-chip" data-preset="reach_g12" data-prompt="far-edge reach boundary test (G12)">G12 Reach Limit</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:10px;gap:8px;">
+            <div>
+              <div class="ctrl-label"><span>Sample Scene Preset</span></div>
+              <select class="select" id="simPreset">
+                <option value="clutter_4">Multi-Object Clutter (4 Shapes)</option>
+                <option value="stack_task">Precision Stacking Pair</option>
+                <option value="single_red">Single 35mm Red Cube</option>
+                <option value="occlusion_p14">P14 Arm Occlusion Stress</option>
+                <option value="reach_g12">G12 Edge-of-Workspace Test</option>
+              </select>
+            </div>
+            <div>
+              <div class="ctrl-label"><span>Depth Pipeline</span></div>
+              <select class="select" id="simDepthMode">
+                <option value="geometry_center">Geometry Volume Center (~0.8cm)</option>
+                <option value="rgbd_grasp">Aligned RGB-D Grasp (~1.44cm)</option>
+                <option value="monocular">Monocular DA2 (~55cm Drift!)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="toggle-grid">
+              <label class="toggle-item"><span>Box-Sanity Gate</span><input type="checkbox" id="chkBoxGate" checked /></label>
+              <label class="toggle-item"><span>Compound Jaw v2</span><input type="checkbox" id="chkCompoundJaw" checked /></label>
+              <label class="toggle-item"><span>Reachability Arc</span><input type="checkbox" id="chkReachRing" checked /></label>
+              <label class="toggle-item"><span>3D TCP Trail</span><input type="checkbox" id="chkTrail" checked /></label>
+              <label class="toggle-item" style="grid-column:span 2;"><span>Show Fixed RGB-D Camera Frustum</span><input type="checkbox" id="chkFrustum" checked /></label>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Live SpatialSenseNet v2 Neural Prediction</span><span class="pill emerald" id="simModelVerdict" style="padding:3px 9px;font-size:11px;">GO</span></div>
+            <div class="inset-panel" style="padding:10px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;">
+              <div><span style="color:var(--text-muted);display:block;font-size:11px;">REACHABILITY</span><strong class="mono" id="simMlReach">--%</strong></div>
+              <div><span style="color:var(--text-muted);display:block;font-size:11px;">SUCCESS PROB</span><strong class="mono" id="simMlSucc">--%</strong></div>
+              <div><span style="color:var(--text-muted);display:block;font-size:11px;">PRED 3D ERR</span><strong class="mono" id="simMlErr">-- mm</strong></div>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Manual Joint Overrides</span><span class="mono">Direct Teleop</span></div>
+            <div class="slider-grid" id="jointSliders"></div>
+          </div>
+
+          <div class="ctrl-group" style="margin-bottom:0;">
+            <div class="ctrl-label"><span>Trial Log (Synced to DB)</span><span class="mono" id="simSessionStats">0 runs</span></div>
+            <div class="table-wrap" style="max-height:130px;">
+              <table>
+                <thead><tr><th>Robot</th><th>Mode</th><th>Err</th><th>Outcome</th></tr></thead>
+                <tbody id="simLogBody">
+                  <tr><td colspan="4" style="color:var(--text-dim);text-align:center;">Click "Execute Prompt" or "10-Trial Batch"</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MERGED MODEL & BENCHMARKS HUB ==================== -->
+    <section id="tab-benchmarks" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Model, Benchmarks &amp; Curated Datasets Hub</h2>
+          <p>Unified scientific evidence across Retrained SpatialSenseNet v2 (PyTorch), Phase 2 Manipulation, 1,128 New Datasets, and Phase 1 Real-World RGB-D Scenes.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn sm" href="datasets/so101_workspace_reachability.csv" download>
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Reachability CSV (918)
+          </a>
+          <a class="btn sm" href="datasets/clutter_occlusion_stress_dataset.csv" download>
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Clutter CSV (120)
+          </a>
+          <a class="btn sm" href="datasets/sensor_noise_ablation_dataset.csv" download>
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Ablation CSV (90)
+          </a>
+        </div>
+      </div>
+
+      <div class="subnav-bar" id="benchSubnav" role="tablist" aria-label="Benchmark sections">
+        <span class="subnav-slider" aria-hidden="true"></span>
+        <button class="subnav-btn active" role="tab" aria-selected="true" data-sub="sub-model">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v1H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2v1a4 4 0 0 0 8 0v-1h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"/></svg>
+          Retrained Model v2 (PyTorch)
+        </button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-sub="sub-phase2">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          Phase 2 Manipulation (27/28)
+        </button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-sub="sub-datasets">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          PyBullet &amp; Stress Datasets (1,128)
+        </button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-sub="sub-phase1">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          Phase 1 Real-World Scenes (68)
+        </button>
+      </div>
+
+      <!-- SUB-PAGE A: RETRAINED MODEL V2 -->
+      <div id="sub-model" class="subpage-panel active">
+        <div class="kpi-grid" id="modelKpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Retraining Impact: v1 (Legacy 46) vs. v2 (Integrated 947 Samples)</span><span class="pill emerald">+42.2 pp Success Acc</span></div>
+            <div class="card-sub">Strict held-out evaluation on 237 multi-source targets across PyBullet IK, paired sim, clutter &amp; sensor noise.</div>
+            <div class="chart-box" id="modelCompareChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>PyTorch Training &amp; Validation Loss Curves (200 Epochs)</span><span class="pill violet">Zero Leakage Split</span></div>
+            <div class="card-sub">Multi-task BCE (reachability + placement success) + Huber 3D error loss converging smoothly.</div>
+            <div class="chart-box" id="modelLossChart"></div>
+          </div>
+        </div>
+        <div class="grid-12">
+          <div class="card">
+            <div class="card-title"><span>Live SpatialSenseNet v2 Multi-Robot Inference Playground</span><span class="pill violet">Client + Vercel /api/predict</span></div>
+            <div class="card-sub">Run live forward passes through the PyTorch-exported weights across any of the 4 robot platforms.</div>
+            <div class="grid-2" style="margin-bottom:0; gap:14px;">
+              <div>
+                <div class="ctrl-group">
+                  <select class="select" id="mp_robot">
+                    <option value="so101">SO-101 5-DOF (37.5 cm reach)</option>
+                    <option value="ur5e">UR5e 6-DOF Cobot (58 cm reach)</option>
+                    <option value="franka">Franka FR3 7-DOF (62 cm reach)</option>
+                    <option value="scara">SCARA-400 4-DOF (52 cm reach)</option>
+                  </select>
+                </div>
+                <div class="slider-grid" style="margin-bottom:10px;">
+                  <div class="slider-row"><div class="ctrl-label"><span>Target X (m)</span><span class="mono" id="mpVal_x">0.04</span></div><input type="range" id="mp_x" min="-0.10" max="0.28" step="0.01" value="0.04" /></div>
+                  <div class="slider-row"><div class="ctrl-label"><span>Target Y (m)</span><span class="mono" id="mpVal_y">-0.04</span></div><input type="range" id="mp_y" min="-0.24" max="0.24" step="0.01" value="-0.04" /></div>
+                  <div class="slider-row"><div class="ctrl-label"><span>Object Size (mm)</span><span class="mono" id="mpVal_sz">35</span></div><input type="range" id="mp_sz" min="25" max="85" step="5" value="35" /></div>
+                  <div class="slider-row"><div class="ctrl-label"><span>Clutter Objects</span><span class="mono" id="mpVal_cl">2</span></div><input type="range" id="mp_cl" min="1" max="6" step="1" value="2" /></div>
+                  <div class="slider-row"><div class="ctrl-label"><span>Occlusion (%)</span><span class="mono" id="mpVal_occ">12%</span></div><input type="range" id="mp_occ" min="0" max="80" step="2" value="12" /></div>
+                  <div class="slider-row"><div class="ctrl-label"><span>Depth Noise σ_z</span><span class="mono" id="mpVal_dn">2.0</span></div><input type="range" id="mp_dn" min="0" max="45" step="1" value="2" /></div>
+                  <div class="slider-row"><div class="ctrl-label"><span>Hand-Eye Err</span><span class="mono" id="mpVal_he">7.1</span></div><input type="range" id="mp_he" min="0" max="36" step="0.5" value="7.1" /></div>
+                  <div class="slider-row"><div class="ctrl-label"><span>Raw Mono Z (m)</span><span class="mono" id="mpVal_rz">1.45</span></div><input type="range" id="mp_rz" min="0.4" max="2.8" step="0.05" value="1.45" /></div>
+                </div>
+                <div class="toggle-grid">
+                  <label class="toggle-item"><span>Compound Jaw v2</span><input type="checkbox" id="mp_cj" checked /></label>
+                  <label class="toggle-item"><span>Aligned RGB-D</span><input type="checkbox" id="mp_rgbd" checked /></label>
+                </div>
+              </div>
+              <div class="inset-panel" style="display:flex;flex-direction:column;justify-content:space-between;" id="modelPlaygroundOutput"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Permutation Feature Importance &amp; Confusion Matrix</span><span class="pill violet">237 Held-Out</span></div>
+            <div class="card-sub">Accuracy drop when each physical feature is shuffled on held-out validation data.</div>
+            <div class="chart-box" id="modelImportanceChart" style="min-height:175px;"></div>
+            <div id="modelConfusionBox" style="margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PAGE B: PHASE 2 MANIPULATION -->
+      <div id="sub-phase2" class="subpage-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Paired 28-Trial Validation: Legacy Hull vs. Compound Jaw v2</span><span class="pill emerald">17/28 → 27/28 (96.4%)</span></div>
+            <div class="card-sub">Identical random positions across 4 shapes; 50mm large cube jumped 0/7 → 6/7 (lone miss is G12 reach limit).</div>
+            <div class="chart-box" id="p2PairedChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>18-Scene RGB-D Sweep: Box-Sanity Gate Paired Impact</span><span class="pill violet">10.53 cm → 1.44 cm</span></div>
+            <div class="card-sub">Rejecting oversized table/pedestal boxes on identical captures cuts max center error from 33.89 cm to 1.53 cm.</div>
+            <div class="chart-box" id="p2RgbdSweepChart"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PAGE C: DATASETS & REACHABILITY (nested .inset-panel instead of .card) -->
+      <div id="sub-datasets" class="subpage-panel">
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="card-title">
+            <span>Real PyBullet SO-101 URDF Workspace Reachability Map (918 Probes)</span>
+            <div class="btn-row" id="reachHeightBtns">
+              <button class="btn sm active-toggle" data-h="35mm_cube">35mm Object</button>
+              <button class="btn sm" data-h="50mm_cube">50mm Object</button>
+              <button class="btn sm" data-h="70mm_tall">70mm Tall</button>
+            </div>
+          </div>
+          <div class="card-sub">Computed directly from <code>so101_new_calib.urdf</code> 5-DOF IK (error &lt; 5 mm, tilt &lt; 20°). Overlaid with all 28 held-out trials showing the G12 reach boundary.</div>
+          <div class="heatmap-wrap">
+            <canvas id="reachabilityCanvas" width="660" height="390"></canvas>
+            <div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px;">
+              <div class="inset-panel">
+                <div class="kpi-label">Selected Slice Statistics</div>
+                <div id="reachStatsPanel" style="margin-top:8px;font-size:13px;"></div>
+              </div>
+              <div class="inset-panel">
+                <div class="kpi-label">Hover Probe Inspector</div>
+                <div id="reachHoverPanel" class="mono" style="margin-top:8px;font-size:12px;color:var(--text-muted);">Hover over any grid cell to inspect real PyBullet 5-DOF IK error, tilt angle, joint margin &amp; angles.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Clutter &amp; Occlusion Stress Benchmark (120 Scenarios)</span><span class="pill violet">1–6 Objects · 0–82% Occlusion</span></div>
+            <div class="card-sub">Anchored to measured P14 occlusion transition and Aurora930 ROI depth coverage.</div>
+            <div class="chart-box" id="clutterStressChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Sim-to-Real Sensor Noise &amp; Calibration Ablation (90 Pts)</span><span class="pill amber">Deployment Margin</span></div>
+            <div class="card-sub">Predicted placement rate across depth noise σ_z (0–50 mm) and hand-eye residuals (0.71 cm vs 3.61 cm).</div>
+            <div class="chart-box" id="sensorAblationChart"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PAGE D: PHASE 1 REAL SCENES -->
+      <div id="sub-phase1" class="subpage-panel">
+        <div class="btn-row" id="phase1ExpButtons" style="margin-bottom:14px;"></div>
+        <div class="kpi-grid" id="phase1Kpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Median Absolute Error by Object Category (m)</span><span class="pill violet">Real-World Monocular</span></div>
+            <div class="chart-box" id="p1CategoryChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Predicted vs. Ground-Truth Distance (40 SUN RGB-D)</span><span class="pill rose">±10% Band</span></div>
+            <div class="chart-box" id="p1ScatterChart"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>SUN RGB-D 40-Scene Target Explorer</span>
+            <div class="btn-row">
+              <select class="select" id="p1CatFilter" style="width:auto;padding:5px 9px;font-size:12px;"><option value="all">All Categories</option></select>
+              <select class="select" id="p1SensorFilter" style="width:auto;padding:5px 9px;font-size:12px;"><option value="all">All Sensors</option></select>
+              <input class="input" id="p1Search" placeholder="Search scene ID..." style="width:165px;padding:5px 9px;font-size:12px;" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Scene ID</th><th>Category</th><th>Sensor</th><th>Difficulty</th><th>Status</th><th>True Z</th><th>Pred Z</th><th>Abs Err</th><th>Rel Err</th><th>Conf</th><th>IoU</th></tr>
+              </thead>
+              <tbody id="p1TableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: HARDWARE & COMMISSIONING (NO PPT/PDF!) ==================== -->
+    <section id="tab-connect" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Physical Hardware Commissioning &amp; Live Robot Control</h2>
+          <p>Real-life robot connection (Web Serial USB / ROS 2 / Bridge), live Qwen2.5-VL + SpatialSense hardware task planner, Deptrum Aurora930 Pro RGB-D evidence, and SO-101 bus diagnostics.</p>
+        </div>
+        <div class="btn-row">
+          <span class="pill amber" id="robotConnBadge"><span class="dot"></span>DISCONNECTED</span>
+        </div>
+      </div>
+
+      <!-- LIVE VLM + SPATIALSENSE HARDWARE PIPELINE SHOWCASE -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-title">
+          <span class="card-title-lead">
+            <svg class="ico" style="color:var(--orchid)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>
+            Real-Time VLM (Qwen2.5-VL / Gemini) + SpatialSense Hardware Task Planner
+          </span>
+          <span class="pill violet">Live 5-Stage Showcase</span>
+        </div>
+        <div class="card-sub">Combines multimodal VLM reasoning (obstacle &amp; scene semantics) with SpatialSense DINO/SAM/RGB-D + GraspReachabilityNet v2 in front of the operator before staging safe robot actions.</div>
+
+        <div class="grid-3" style="margin-bottom:12px;gap:10px;">
+          <div>
+            <div class="ctrl-label"><span>Natural-Language Robot Instruction</span></div>
+            <input class="input" id="robotVlmPrompt" value="pick the red cube safely avoiding the arm base" />
+          </div>
+          <div>
+            <div class="ctrl-label"><span>VLM Provider (Free Tier Supported)</span></div>
+            <select class="select" id="robotVlmProvider">
+              <option value="local">SpatialSense Local v2 (Zero-Key Instant)</option>
+              <option value="qwen_openrouter">Qwen2.5-VL-72B (OpenRouter Free Key)</option>
+              <option value="qwen_hf">Qwen2.5-VL-7B (HuggingFace Free Token)</option>
+              <option value="gemini_free">Gemini 2.5 Flash (Google AI Free Key)</option>
+            </select>
+          </div>
+          <div>
+            <div class="ctrl-label"><span>Optional Free API Key &amp; Run</span></div>
+            <div style="display:flex;gap:8px;">
+              <input class="input" type="password" id="robotVlmKey" placeholder="Optional free key..." />
+              <button class="btn primary" id="btnRunRobotVlm" style="white-space:nowrap;">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Run Live VLM Pipeline
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vlm-trace-strip" id="robotVlmTrace">
+          <div class="vlm-step" data-rstep="0"><strong>1. Aurora RGB-D</strong><span>640×400</span></div>
+          <div class="vlm-step" data-rstep="1"><strong>2. Qwen VLM</strong><span>Semantics</span></div>
+          <div class="vlm-step" data-rstep="2"><strong>3. DINO + SAM</strong><span>Mask &amp; Z</span></div>
+          <div class="vlm-step" data-rstep="3"><strong>4. GraspNet v2</strong><span>IK &amp; Prob</span></div>
+          <div class="vlm-step" data-rstep="4"><strong>5. 8-Gate Lock</strong><span>Safe Stage</span></div>
+        </div>
+
+        <div id="robotVlmOutput" class="inset-panel" style="font-size:12.2px;color:var(--text-muted);">
+          Click <strong>"Run Live VLM Pipeline"</strong> to watch the hybrid VLM + 3D perception + neural grasp-safety pipeline execute step by step on the live Aurora930 Pro tabletop scene.
+        </div>
+      </div>
+
+      <!-- LIVE REAL-LIFE ROBOT CONNECTOR -->
+      <div class="grid-12">
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-lead">
+              <svg class="ico" style="color:var(--purple-bright)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+              Real-Life Robot Connector &amp; Supervised Control Console
+            </span>
+            <span class="mono" id="connLatencyVal">Idle · 0 Hz</span>
+          </div>
+          <div class="card-sub">Supports Chrome/Edge Web Serial API (direct USB Feetech STS3215 / SO-101), local FastAPI/ROS 2 bridge, URScript, Franka FCI, or live 60 Hz Cloud Loopback telemetry.</div>
+
+          <div class="grid-3" style="margin-bottom:12px;gap:10px;">
+            <div>
+              <div class="ctrl-label"><span>Robot Platform</span></div>
+              <select class="select" id="connRobotType">
+                <option value="so101">SO-101 Follower (LeRobot)</option>
+                <option value="ur5e">Universal Robots UR5e</option>
+                <option value="franka">Franka Research 3 (FCI)</option>
+                <option value="scara">SCARA-400 Industrial</option>
+              </select>
+            </div>
+            <div>
+              <div class="ctrl-label"><span>Connection Protocol</span></div>
+              <select class="select" id="connProtocol">
+                <option value="cloud_loopback">Live Hardware Loopback (60 Hz Demo)</option>
+                <option value="web_serial">Direct USB Web Serial API (Chrome/Edge)</option>
+                <option value="bridge_rest">Local / LAN REST Bridge (FastAPI)</option>
+                <option value="ros2_ws">ROS 2 rosbridge WebSocket</option>
+                <option value="urscript_tcp">URScript TCP Socket (:30002)</option>
+              </select>
+            </div>
+            <div>
+              <div class="ctrl-label"><span>Endpoint / Baud Rate</span></div>
+              <div style="display:flex;gap:6px;">
+                <input class="input" id="connEndpoint" value="http://127.0.0.1:8080" />
+                <input class="input" id="connBaud" value="1000000" style="width:92px;" title="Serial Baud" />
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button class="btn primary" id="btnConnectRobot">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Connect Robot
+            </button>
+            <button class="btn" id="btnWebSerial">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+              Pair USB Serial
+            </button>
+            <button class="btn" id="btnRobotDoctor">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              8-Gate Doctor
+            </button>
+            <button class="btn" id="btnRobotHome">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Clear-View Home
+            </button>
+            <button class="btn" id="btnRobotJog">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              Safe Jog (+2.5°)
+            </button>
+            <button class="btn" id="btnDisconnectRobot">Disconnect</button>
+            <button class="btn danger" id="btnEmergencyStop">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+              EMERGENCY STOP
+            </button>
+          </div>
+
+          <div id="liveJointReadout" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px;"></div>
+
+          <div class="grid-2" style="margin-bottom:0;gap:12px;">
+            <div>
+              <div class="ctrl-label"><span>Real-Time Bus Latency Sparkline (ms)</span><span class="mono">Target &lt; 3.0 ms</span></div>
+              <canvas id="telemetrySparkCanvas" width="420" height="92" style="width:100%;height:92px;"></canvas>
+            </div>
+            <div>
+              <div class="ctrl-label"><span>Live Command &amp; Safety Console</span></div>
+              <div id="robotConsoleLog" class="mono" style="background:#06030c;border:1px solid var(--border);border-radius:10px;padding:10px 12px;height:92px;overflow-y:auto;font-size:11.5px;color:var(--text-muted);">
+                <div>[READY] Select a protocol and click "Connect Robot" or run the Live VLM Pipeline above.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>8-Gate Hardware Safety Lock &amp; Session DB</span><span class="pill amber">SHA-256 Gated</span></div>
+          <div class="card-sub">Autonomous motion stays locked until all 8 physical checks pass; sessions log to DB.</div>
+          <div class="gate-grid" id="hwGatesGrid" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px;"></div>
+          <div class="ctrl-label"><span>Recent Connection Sessions (DB)</span><span class="mono">/api/robot-sessions</span></div>
+          <div class="table-wrap" style="max-height:155px;">
+            <table>
+              <thead><tr><th>Robot</th><th>Proto</th><th>Status</th><th>Lat</th><th>Notes</th></tr></thead>
+              <tbody id="robotSessionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REAL PHYSICAL HARDWARE CAPTURES -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-title"><span>Real Deptrum Aurora930 Pro RGB-D &amp; AprilTag TAG36H11 ID3 Captures</span><span class="pill emerald">Verified Physical Frames</span></div>
+        <div class="card-sub">Direct USB baseline (640×400 · fx=416.17 · 55.15% whole-frame · 91.52% cube ROI depth · 0.8883 live DINO conf) and mounted TAG36H11 ID3 (53 mm · 0.169 px PnP residual).</div>
+        <div class="media-grid" id="hardwareMediaGrid"></div>
+      </div>
+
+      <!-- SO-101 BUS TELEMETRY + ENGINEERING VALIDATION ROADMAP -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>SO-101 Follower 90s @ 60Hz Read-Only Bus Diagnostic</span><span class="pill emerald">5,358 Reads · 0 Faults</span></div>
+          <div class="card-sub">Mean latency 1.207 ms (max 8.339 ms). Stable bus voltage (~12.0 V) and thermal baseline (33–35 °C) across all 6 STS3215 servos.</div>
+          <div class="chart-box" id="busTelemetryChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Engineering Review &amp; Commissioning Roadmap</span><span class="pill violet">Hardware Transfer Evidence</span></div>
+          <div class="card-sub">Verified milestones separating simulator validation from pending physical commissioning requirements.</div>
+          <div id="engineeringSummaryCards" style="display:grid;gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>SpatialSense Studio v2.6 · Velvet Obsidian Edition · Qwen2.5-VL + PyTorch SpatialSenseNet v2 (97.89%) · 4-Robot 3D Studio</div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <span class="kbd-hint">Keys <kbd class="kbd">1</kbd>–<kbd class="kbd">5</kbd> switch views</span>
+        <span>Simulation milestone: 27/28 (96.4%) paired placements · Physical robot execution remains safety-gated</span>
+      </div>
+    </footer>
+  </main>
+
+  <div id="chartTooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="data/spatialsense_data.js"></script>
+  <script src="model_inference.js"></script>
+  <script src="vision_studio.js"></script>
+  <script src="sim3d.js"></script>
+  <script src="robot_connect.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

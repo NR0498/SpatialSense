@@ -137,6 +137,26 @@ class TabletopScene:
             raise ValueError("Cube footprint must fit on the table")
         return self._box((size / 2,) * 3, (*position, self.table_height + size / 2), color, mass)
 
+    def spawn_object(self, shape="cube", position=(0.15, 0.0),
+                     color=(0.9, 0.1, 0.1, 1), size=0.035, mass=0.05):
+        """Spawn a cube, sphere, or cylinder; size is edge/diameter and cylinder height."""
+        if shape == "cube":
+            return self.spawn_cube(position, color, size, mass)
+        if shape not in ("sphere", "cylinder"):
+            raise ValueError("shape must be cube, sphere or cylinder")
+        if len(position) != 2 or not np.all(np.isfinite(position)):
+            raise ValueError("position must be two finite world coordinates")
+        if not np.isfinite(size) or size <= 0 or not np.isfinite(mass) or mass <= 0:
+            raise ValueError("size and mass must be positive and finite")
+        if len(color) != 4 or not np.all(np.isfinite(color)) or any(c < 0 or c > 1 for c in color):
+            raise ValueError("color must be RGBA in [0,1]")
+        if any(abs(v-center)+size/2 > half for v,center,half in zip(position,self.table_center,self.table_half_size)):
+            raise ValueError("Object footprint must fit on the table")
+        geometry = p.GEOM_SPHERE if shape == "sphere" else p.GEOM_CYLINDER
+        collision = p.createCollisionShape(geometry, radius=size/2, **({"height": size} if shape == "cylinder" else {}), physicsClientId=self.client)
+        visual = p.createVisualShape(geometry, radius=size/2, **({"length": size} if shape == "cylinder" else {}), rgbaColor=color, physicsClientId=self.client)
+        return p.createMultiBody(mass, collision, visual, (*position,self.table_height+size/2), physicsClientId=self.client)
+
     def step(self, count=240):
         for _ in range(count):
             p.stepSimulation(physicsClientId=self.client)
@@ -145,7 +165,7 @@ class TabletopScene:
         """Render aligned RGB uint8 and metric optical-Z float32 in one capture.
 
         Background/no-hit pixels have depth equal to the far clipping plane.
-        Simulator depth is ground truth and is never passed to locate_object.
+        Metric depth may be supplied to locate_object as external_depth_map.
         """
         c = self.camera
         view = p.computeViewMatrix(c.eye, c.target, c.up)

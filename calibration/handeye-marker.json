@@ -1,0 +1,22 @@
+{
+  "selected_on": "2026-10-22",
+  "source": "User measurement: black square width and height both 53 mm, reported 2026-10-22",
+  "family": "AprilTag tag36h11",
+  "dictionary": "DICT_APRILTAG_36h11",
+  "marker_id": 3,
+  "measured_black_square_edge_m": 0.053,
+  "notes": "Active physical calibration target. Measurement excludes surrounding white margin. Physical visibility, pose and hand-eye calibration remain unverified. Previous nominal 60 mm ArUco ID7 packet is inactive.",
+  "measured_black_square_width_mm": 53,
+  "measured_black_square_height_mm": 53,
+  "attachment": {
+    "user_reported_location": "Rigid gripper housing at gripper end",
+    "confirmed_on": "2026-10-22",
+    "rigidity_across_motion_verified": false
+  },
+  "visibility_check": {
+    "detected": true,
+    "evidence": "data/robot/20261022-marker-mounted-01/visibility-fk-report.json",
+    "reprojection_error_px": 0.16903694255508409,
+    "single_pose_only": true
+  }
+}

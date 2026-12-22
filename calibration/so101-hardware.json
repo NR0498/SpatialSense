@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "robot_id": "so101_follower",
+  "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5AE7045188-if00",
+  "urdf": "control/sim/so101_urdf/so101_new_calib.urdf",
+  "tcp_link": "gripper_frame_link",
+  "link_from_tcp": null,
+  "intrinsics": {
+    "fx": 416.17498779296875,
+    "fy": 417.0083312988281,
+    "cx": 335.504150390625,
+    "cy": 186.15208435058594,
+    "width": 640,
+    "height": 400
+  },
+  "base_from_camera": null,
+  "joint_mapping": {
+    "shoulder_pan": {
+      "sign": 1,
+      "zero_deg": 0.0
+    },
+    "shoulder_lift": {
+      "sign": 1,
+      "zero_deg": 0.0
+    },
+    "elbow_flex": {
+      "sign": 1,
+      "zero_deg": 0.0
+    },
+    "wrist_flex": {
+      "sign": 1,
+      "zero_deg": 0.0
+    },
+    "wrist_roll": {
+      "sign": 1,
+      "zero_deg": 0.0
+    }
+  },
+  "joint_mapping_note": "Provisional signs/zeros, must validate against physical FK before use",
+  "table_z_m": 0.0,
+  "base_spacer_height_m": 0.0,
+  "workspace_xy": null,
+  "tray": null,
+  "home_deg": null,
+  "gripper": {
+    "max_opening_m": null,
+    "finger_pad_depth_m": null,
+    "opening_to_percent": null,
+    "percent_to_urdf_rad": null,
+    "close_percent": null
+  },
+  "motion": {
+    "hz": 15,
+    "max_speed_deg_s": 8.0,
+    "max_step_deg": 1.0,
+    "tracking_error_deg": 5.0,
+    "settle_error_deg": 2.0,
+    "max_observation_age_s": 2.0,
+    "approach_m": 0.06,
+    "lift_m": 0.07,
+    "release_hover_m": 0.005,
+    "collision_margin_m": 0.003,
+    "scene_age_limit_s": 15.0
+  },
+  "verification": {
+    "physical_depth": {
+      "verified": false,
+      "evidence": null,
+      "sha256": null
+    },
+    "physical_alignment": {
+      "verified": false,
+      "evidence": null,
+      "sha256": null
+    },
+    "joint_mapping": {
+      "verified": false,
+      "evidence": null,
+      "sha256": null
+    },
+    "tcp": {
+      "verified": false,
+      "evidence": null,
+      "sha256": null
+    },
+    "gripper": {
+      "verified": false,
+      "evidence": null,
+      "sha256": null
+    },
+    "handeye": {
+      "verified": false,
+      "evidence": null,
+      "sha256": null
+    },
+    "workspace": {
+      "verified": false,
+      "evidence": null,
+      "sha256": null
+    },
+    "operator_stop": {
+      "verified": false,
+      "evidence": null,
+      "sha256": null
+    }
+  },
+  "limitations": "Top-down rigid-object development policy; no certified hidden geometry or force sensing",
+  "calibration_dir": "calibration/lerobot/so_follower",
+  "camera_mount_confirmation": {
+    "final": false,
+    "confirmed_on": "2026-10-22",
+    "reference_capture": "data/camera/aurora930/20261022-connected-baseline-02/rgb.png",
+    "extrinsic_calibration_verified": false,
+    "note": "Camera or base moved, user confirmed 2026-10-23; prior confirmation retained under setup_change_20261023. New fixed-setup confirmation and extrinsic validation pending."
+  },
+  "setup_change_20261023": {
+    "user_confirmed_camera_or_base_moved": true,
+    "prior_mount_confirmation": {
+      "final": true,
+      "confirmed_on": "2026-10-22",
+      "reference_capture": "data/camera/aurora930/20261022-connected-baseline-02/rgb.png",
+      "extrinsic_calibration_verified": false
+    },
+    "new_reference": "data/robot/20261023-reference-11/bracketed/joint_reference.json",
+    "calibration_session": "fixed-camera-20261023-01",
+    "old_and_new_camera_poses_must_not_be_pooled": true
+  },
+  "motor_calibration_change_20261023": {
+    "reason": "User recalibrated leader and follower during teleoperation",
+    "source_follower": "/home/nr1000/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_arm.json",
+    "previous_copy": "data/robot/20261023-teleop-fault-01/previous-project-follower-calibration.json",
+    "current_sha256": "7a9266b8abbd2e46b1b260aa90a74ae608db9c821c61ad9757aa340089dde3cd",
+    "prior_joint_reference_observations_stale": true,
+    "note": "File synchronization only; no motor calibration writes. Existing geometric signs/zeros still unverified.",
+    "latest_sync": {
+      "reason": "Newer user calibrations saved in nested lerobot working directory",
+      "evidence": "data/robot/20261023-mismatch-02/synchronization.json",
+      "follower_sha256": "0ea14b8cf114ba795167cfb75fc9af0177eb10522482a9f9376c57b681563c8f",
+      "prior_joint_reference_observations_stale": true
+    }
+  }
+}

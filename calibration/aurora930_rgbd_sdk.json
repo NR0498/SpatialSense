@@ -1,0 +1,78 @@
+{
+  "source": "Physical Aurora930 GetCameraParameters after SDK alignment and RGB undistortion enabled",
+  "captured_at": "2026-10-16",
+  "calibration": {
+    "rgb_intrinsics": {
+      "fx": 416.17498779296875,
+      "fy": 417.0083312988281,
+      "cx": 335.504150390625,
+      "cy": 186.15208435058594,
+      "width": 640,
+      "height": 400
+    },
+    "rgb_distortion": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "depth_intrinsics": {
+      "fx": 422.7284851074219,
+      "fy": 423.5379943847656,
+      "cx": 321.7560119628906,
+      "cy": 201.0885009765625,
+      "width": 640,
+      "height": 400
+    },
+    "depth_distortion": [
+      0.06643349677324295,
+      -0.1324789971113205,
+      0.0008869069861248136,
+      -5.767350012320094e-05,
+      0.07296159863471985
+    ],
+    "sdk_alignment_enabled": true,
+    "rgb_undistorted": true,
+    "vendor_extrinsic_rotation": [
+      0.9999944567680359,
+      0.0032809493131935596,
+      -0.0014780666679143906,
+      -0.00327881658449769,
+      0.9999932646751404,
+      0.0014454885385930538,
+      0.0014827866107225418,
+      -0.001440629712305963,
+      0.9999971389770508
+    ],
+    "vendor_extrinsic_translation_mm": [
+      -9.953240394592285,
+      0.181768998503685,
+      0.3427169919013977
+    ],
+    "vendor_extrinsic_direction": "vendor supplied; not used for a guessed software registration",
+    "native_sdk_sha256": "1b2b90b5ca5a25444be9f2f026af80539d87148a9654c612dd9e633915b0bdda",
+    "unit_guide_sha256": "115a56c9612b3e528264c4cfcb903271254ed0841ae96c642de55160a3fbf0ad"
+  },
+  "projection_intrinsics": {
+    "fx": 416.17498779296875,
+    "fy": 417.0083312988281,
+    "cx": 335.504150390625,
+    "cy": 186.15208435058594,
+    "width": 640,
+    "height": 400
+  },
+  "units_evidence": {
+    "units": "millimeters",
+    "meters_per_unit": 0.001,
+    "source": "deptrum_stream_aurora900/docs/Aurora900 Series SDK User Guide.pdf",
+    "sections": [
+      "4.3 Get the image",
+      "6.1.3 StreamFrame"
+    ],
+    "confirmation": "SDK documentation for the SHA-256 matched native library"
+  },
+  "physical_unit_check": "pending at user request",
+  "physical_alignment_verified": false,
+  "camera_to_robot_transform": null
+}

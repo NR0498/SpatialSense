@@ -1,0 +1,918 @@
+{
+  "dataset_name": "SpatialSense Sim-to-Real Sensor Noise & Calibration Sensitivity Ablation",
+  "version": "1.0.0",
+  "generated_utc": "2026-12-22T12:29:36.761410+00:00",
+  "anchors": {
+    "sim_heldout_handeye_mm": 7.09,
+    "aurora_approx_handeye_mm": 36.06,
+    "legacy_paired_placement_pct": 60.7,
+    "compound_jaw_paired_placement_pct": 96.4
+  },
+  "summary": {
+    "total_points": 90,
+    "compound_safe_points": 1,
+    "legacy_safe_points": 0
+  },
+  "points": [
+    {
+      "point_id": "ABL-001",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 9.5,
+      "effective_jaw_margin_mm": 4.2,
+      "predicted_placement_pct": 52.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-002",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 9.65,
+      "effective_jaw_margin_mm": 4.14,
+      "predicted_placement_pct": 52.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-003",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 10.09,
+      "effective_jaw_margin_mm": 3.95,
+      "predicted_placement_pct": 52.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-004",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 11.68,
+      "effective_jaw_margin_mm": 3.28,
+      "predicted_placement_pct": 52.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-005",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 13.94,
+      "effective_jaw_margin_mm": 2.34,
+      "predicted_placement_pct": 50.6,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-006",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 18.01,
+      "effective_jaw_margin_mm": 0.63,
+      "predicted_placement_pct": 46.1,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-007",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 23.28,
+      "effective_jaw_margin_mm": -1.59,
+      "predicted_placement_pct": 38.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-008",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 31.23,
+      "effective_jaw_margin_mm": -4.93,
+      "predicted_placement_pct": 24.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-009",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 43.55,
+      "effective_jaw_margin_mm": -10.1,
+      "predicted_placement_pct": 8.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-010",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 11.85,
+      "effective_jaw_margin_mm": 3.21,
+      "predicted_placement_pct": 60.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-011",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 11.98,
+      "effective_jaw_margin_mm": 3.16,
+      "predicted_placement_pct": 52.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-012",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 12.33,
+      "effective_jaw_margin_mm": 3.01,
+      "predicted_placement_pct": 52.1,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-013",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 13.67,
+      "effective_jaw_margin_mm": 2.45,
+      "predicted_placement_pct": 50.9,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-014",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 15.64,
+      "effective_jaw_margin_mm": 1.62,
+      "predicted_placement_pct": 48.9,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-015",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 19.35,
+      "effective_jaw_margin_mm": 0.06,
+      "predicted_placement_pct": 44.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-016",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 24.33,
+      "effective_jaw_margin_mm": -2.03,
+      "predicted_placement_pct": 36.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-017",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 32.02,
+      "effective_jaw_margin_mm": -5.26,
+      "predicted_placement_pct": 23.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-018",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 44.12,
+      "effective_jaw_margin_mm": -10.34,
+      "predicted_placement_pct": 8.2,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-019",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 17.76,
+      "effective_jaw_margin_mm": 0.73,
+      "predicted_placement_pct": 46.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-020",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 17.84,
+      "effective_jaw_margin_mm": 0.7,
+      "predicted_placement_pct": 46.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-021",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 18.08,
+      "effective_jaw_margin_mm": 0.6,
+      "predicted_placement_pct": 46.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-022",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 19.01,
+      "effective_jaw_margin_mm": 0.2,
+      "predicted_placement_pct": 44.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-023",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 20.48,
+      "effective_jaw_margin_mm": -0.41,
+      "predicted_placement_pct": 42.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-024",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 23.44,
+      "effective_jaw_margin_mm": -1.65,
+      "predicted_placement_pct": 38.1,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-025",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 27.69,
+      "effective_jaw_margin_mm": -3.44,
+      "predicted_placement_pct": 30.9,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-026",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 34.65,
+      "effective_jaw_margin_mm": -6.36,
+      "predicted_placement_pct": 19.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-027",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 46.06,
+      "effective_jaw_margin_mm": -11.16,
+      "predicted_placement_pct": 6.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-028",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 26.74,
+      "effective_jaw_margin_mm": -3.04,
+      "predicted_placement_pct": 32.5,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-029",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 26.8,
+      "effective_jaw_margin_mm": -3.07,
+      "predicted_placement_pct": 32.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-030",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 26.96,
+      "effective_jaw_margin_mm": -3.13,
+      "predicted_placement_pct": 32.2,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-031",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 27.6,
+      "effective_jaw_margin_mm": -3.4,
+      "predicted_placement_pct": 31.1,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-032",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 28.62,
+      "effective_jaw_margin_mm": -3.83,
+      "predicted_placement_pct": 29.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-033",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 30.81,
+      "effective_jaw_margin_mm": -4.75,
+      "predicted_placement_pct": 25.5,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-034",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 34.16,
+      "effective_jaw_margin_mm": -6.16,
+      "predicted_placement_pct": 20.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-035",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 40.0,
+      "effective_jaw_margin_mm": -8.61,
+      "predicted_placement_pct": 12.2,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-036",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 50.21,
+      "effective_jaw_margin_mm": -12.9,
+      "predicted_placement_pct": 4.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-037",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 37.29,
+      "effective_jaw_margin_mm": -7.47,
+      "predicted_placement_pct": 15.5,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-038",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 37.33,
+      "effective_jaw_margin_mm": -7.49,
+      "predicted_placement_pct": 15.5,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-039",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 37.45,
+      "effective_jaw_margin_mm": -7.54,
+      "predicted_placement_pct": 15.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-040",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 37.91,
+      "effective_jaw_margin_mm": -7.73,
+      "predicted_placement_pct": 14.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-041",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 38.66,
+      "effective_jaw_margin_mm": -8.05,
+      "predicted_placement_pct": 13.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-042",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 40.31,
+      "effective_jaw_margin_mm": -8.74,
+      "predicted_placement_pct": 11.9,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-043",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 42.92,
+      "effective_jaw_margin_mm": -9.84,
+      "predicted_placement_pct": 9.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-044",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 47.7,
+      "effective_jaw_margin_mm": -11.85,
+      "predicted_placement_pct": 5.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-045",
+      "jaw_model": "legacy_convex_hull",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 56.54,
+      "effective_jaw_margin_mm": -15.56,
+      "predicted_placement_pct": 4.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-046",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 9.5,
+      "effective_jaw_margin_mm": 13.8,
+      "predicted_placement_pct": 76.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-047",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 9.65,
+      "effective_jaw_margin_mm": 13.74,
+      "predicted_placement_pct": 76.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-048",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 10.09,
+      "effective_jaw_margin_mm": 13.55,
+      "predicted_placement_pct": 76.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-049",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 11.68,
+      "effective_jaw_margin_mm": 12.88,
+      "predicted_placement_pct": 76.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-050",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 13.94,
+      "effective_jaw_margin_mm": 11.94,
+      "predicted_placement_pct": 74.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-051",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 18.01,
+      "effective_jaw_margin_mm": 10.23,
+      "predicted_placement_pct": 67.5,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-052",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 23.28,
+      "effective_jaw_margin_mm": 8.01,
+      "predicted_placement_pct": 57.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-053",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 31.23,
+      "effective_jaw_margin_mm": 4.67,
+      "predicted_placement_pct": 41.6,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-054",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 0.0,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 43.55,
+      "effective_jaw_margin_mm": -0.5,
+      "predicted_placement_pct": 20.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-055",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 11.85,
+      "effective_jaw_margin_mm": 12.81,
+      "predicted_placement_pct": 96.4,
+      "within_deployment_envelope": true
+    },
+    {
+      "point_id": "ABL-056",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 11.98,
+      "effective_jaw_margin_mm": 12.76,
+      "predicted_placement_pct": 76.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-057",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 12.33,
+      "effective_jaw_margin_mm": 12.61,
+      "predicted_placement_pct": 76.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-058",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 13.67,
+      "effective_jaw_margin_mm": 12.05,
+      "predicted_placement_pct": 74.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-059",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 15.64,
+      "effective_jaw_margin_mm": 11.22,
+      "predicted_placement_pct": 71.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-060",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 19.35,
+      "effective_jaw_margin_mm": 9.66,
+      "predicted_placement_pct": 65.2,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-061",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 24.33,
+      "effective_jaw_margin_mm": 7.57,
+      "predicted_placement_pct": 55.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-062",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 32.02,
+      "effective_jaw_margin_mm": 4.34,
+      "predicted_placement_pct": 40.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-063",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 7.09,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 44.12,
+      "effective_jaw_margin_mm": -0.74,
+      "predicted_placement_pct": 19.5,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-064",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 17.76,
+      "effective_jaw_margin_mm": 10.33,
+      "predicted_placement_pct": 68.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-065",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 17.84,
+      "effective_jaw_margin_mm": 10.3,
+      "predicted_placement_pct": 67.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-066",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 18.08,
+      "effective_jaw_margin_mm": 10.2,
+      "predicted_placement_pct": 67.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-067",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 19.01,
+      "effective_jaw_margin_mm": 9.8,
+      "predicted_placement_pct": 65.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-068",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 20.48,
+      "effective_jaw_margin_mm": 9.19,
+      "predicted_placement_pct": 63.1,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-069",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 23.44,
+      "effective_jaw_margin_mm": 7.95,
+      "predicted_placement_pct": 57.4,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-070",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 27.69,
+      "effective_jaw_margin_mm": 6.16,
+      "predicted_placement_pct": 48.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-071",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 34.65,
+      "effective_jaw_margin_mm": 3.24,
+      "predicted_placement_pct": 34.9,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-072",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 15.0,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 46.06,
+      "effective_jaw_margin_mm": -1.56,
+      "predicted_placement_pct": 17.1,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-073",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 26.74,
+      "effective_jaw_margin_mm": 6.56,
+      "predicted_placement_pct": 50.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-074",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 26.8,
+      "effective_jaw_margin_mm": 6.53,
+      "predicted_placement_pct": 50.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-075",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 26.96,
+      "effective_jaw_margin_mm": 6.47,
+      "predicted_placement_pct": 50.3,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-076",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 27.6,
+      "effective_jaw_margin_mm": 6.2,
+      "predicted_placement_pct": 49.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-077",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 28.62,
+      "effective_jaw_margin_mm": 5.77,
+      "predicted_placement_pct": 46.9,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-078",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 30.81,
+      "effective_jaw_margin_mm": 4.85,
+      "predicted_placement_pct": 42.5,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-079",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 34.16,
+      "effective_jaw_margin_mm": 3.44,
+      "predicted_placement_pct": 35.9,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-080",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 40.0,
+      "effective_jaw_margin_mm": 0.99,
+      "predicted_placement_pct": 25.5,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-081",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 25.0,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 50.21,
+      "effective_jaw_margin_mm": -3.3,
+      "predicted_placement_pct": 12.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-082",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 0.0,
+      "combined_target_error_mm": 37.29,
+      "effective_jaw_margin_mm": 2.13,
+      "predicted_placement_pct": 30.1,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-083",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 2.0,
+      "combined_target_error_mm": 37.33,
+      "effective_jaw_margin_mm": 2.11,
+      "predicted_placement_pct": 30.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-084",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 4.0,
+      "combined_target_error_mm": 37.45,
+      "effective_jaw_margin_mm": 2.06,
+      "predicted_placement_pct": 29.8,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-085",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 8.0,
+      "combined_target_error_mm": 37.91,
+      "effective_jaw_margin_mm": 1.87,
+      "predicted_placement_pct": 29.0,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-086",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 12.0,
+      "combined_target_error_mm": 38.66,
+      "effective_jaw_margin_mm": 1.55,
+      "predicted_placement_pct": 27.7,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-087",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 18.0,
+      "combined_target_error_mm": 40.31,
+      "effective_jaw_margin_mm": 0.86,
+      "predicted_placement_pct": 25.1,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-088",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 25.0,
+      "combined_target_error_mm": 42.92,
+      "effective_jaw_margin_mm": -0.24,
+      "predicted_placement_pct": 21.2,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-089",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 35.0,
+      "combined_target_error_mm": 47.7,
+      "effective_jaw_margin_mm": -2.25,
+      "predicted_placement_pct": 15.2,
+      "within_deployment_envelope": false
+    },
+    {
+      "point_id": "ABL-090",
+      "jaw_model": "compound_jaw_v2",
+      "handeye_error_mm": 36.06,
+      "depth_noise_sigma_mm": 50.0,
+      "combined_target_error_mm": 56.54,
+      "effective_jaw_margin_mm": -5.96,
+      "predicted_placement_pct": 7.8,
+      "within_deployment_envelope": false
+    }
+  ]
+}

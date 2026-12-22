@@ -1,0 +1,2 @@
+# Deptrum Aurora930 Pro (observed USB ID 3251:1930); grant the local plugdev group access.
+SUBSYSTEM=="usb", ATTR{idVendor}=="3251", ATTR{idProduct}=="1930", MODE="0660", GROUP="plugdev"
