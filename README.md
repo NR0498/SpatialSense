@@ -1,7 +1,68 @@
-﻿# SpatialSense
+﻿an# SpatialSense
 
 Zero-shot RGB object localization for the first phase of a tabletop robot project.
-The current code produces camera-frame geometry; it does not command a robot.
+Phase one preserves the perception evaluations; phase two adds simulated SO-101
+control. The user has tested physical SO-101 teleoperation; the Aurora930 Pro
+has now produced real RGB/depth frames and device-reported intrinsics.
+
+The new [prompt-driven physical pick-and-place guide](docs/prompt-pick-place.md)
+has setup stages, commands and the current blockers. Start with
+`.venv-linux/bin/python -m control.robot doctor --profile calibration/so101-hardware.json`.
+Saved-frame prompt inspection works now; physical execution requires measured
+camera/robot/tool/tray calibration and supervised commissioning. Unknown-size
+grasp proposals are implemented, but physical picking is not yet validated.
+SmolVLA comparison is removed; VLA fine-tuning is deferred until failure evidence
+shows a need.
+
+Open the live camera with `.venv-linux/bin/python -m scripts.live_aurora930`
+or select **Aurora930: Live RGB-D camera** in VS Code and press F5. It displays
+RGB, SDK-aligned depth and an edge overlay; **S** saves a snapshot, **Q/Esc**
+closes it. The one-call diagnostic is
+`.venv-linux/bin/python -m scripts.test_aurora930_rgbd`.
+All camera output stays under `data/camera/aurora930/`.
+[Live camera, units, alignment and coverage evidence](docs/aurora-live-rgbd.md).
+The matching SDK guide confirms raw depth is uint16 millimeters. After mounting
+and bypassing an unstable USB extension/hub, the current30-frame baseline has
+55.15% whole-image and91.52% diagnostic cube-region depth coverage. Real-distance
+and controlled-edge checks are deferred; these captures are not yet admitted
+to physical localization.
+
+For a fresh random pick-and-place video in the current Linux environment, run:
+
+```bash
+.venv-linux/bin/python -m control.sim.random_demo
+```
+
+The live window shows fixed-camera RGB, the arm, depth readings and the actual
+initial detection/segmentation. Every run records an MP4 with a new object and
+random pickup/drop positions. [Commands, controls and outputs](docs/random-pick-place-demo.md).
+
+Cube gripping now uses compound jaw collisions and controlled release. A fresh
+paired 28-position test improves full placements from17/28 to27/28; small cubes
+pass7/7 and large cubes6/7. [Methods, accuracy and remaining IK failure](docs/cube-grip-improvement.md).
+
+## Project story and engineering presentation
+
+Read the [complete beginner guide](docs/project-learning-and-presentation-guide.md)
+for the chronological what, why, how, alternatives and evidence. The
+[engineering review package](docs/presentations/engineering-review-2026-10-15/README.md)
+contains a 28-slide editable PowerPoint with speaker notes, three embedded demo
+videos, PDF handout and offline viewer. It distinguishes simulator evidence from
+future hardware/production acceptance.
+
+The [research positioning review](docs/novelty-and-research-direction.md) compares
+this prototype with existing Grounded SAM, RGB-D and language-driven robot systems
+and lays out a testable direction for a distinct contribution.
+
+## Connected SO-101 follower
+
+The follower USB controller was identified by unplugging only the leader:
+`/dev/serial/by-id/usb-1a86_USB_Single_Serial_5AE7045188-if00`
+(currently `/dev/ttyACM0`). Read-only joint access now succeeds. The active
+profile uses the project motor-calibration copy under ID `so101_follower`,
+verified against live registers without rewriting them. Use
+`python -m control.robot.calibration_audit --profile calibration/so101-hardware.json --output NEW_REPORT.json`.
+[Connection history and current audit](docs/so101-hardware-connection.md).
 
 ## Environment
 
@@ -334,3 +395,24 @@ demonstrates one physical transfer and release.
 [Watch the all-trial video and full comparison table](docs/placement-random20.md).
 15/20 placements succeed (75%); the video also shows both reach rejections and
 all three placement misses. The original lift benchmark remains 18/20 (90%).
+
+### Multi-object identity selection
+
+[20-trial selection benchmark and annotated scenes](docs/multi-object-selection.md)
+test `the red cube` among 2–4 objects. Identity results are tracked separately
+from pick-and-place success.
+
+### Shape and visual robustness
+
+[Per-shape center errors and flat/textured image comparisons](docs/shape-material-evaluation.md)
+cover72 matched shape trials plus6 appearance pairs. Opt-in wood/plastic materials
+are available through `control.sim.materials`; baseline rendering stays unchanged.
+
+### Geometry-aware mixed-object manipulation (2026-10-15)
+
+[Held-out results and reproduction guide](docs/geometry-aware-heldout.md): 28
+randomized positions with small/large cubes, spheres and cylinders. Known-shape
+RGB-D fitting improves center accuracy; 23/28 sustained lifts and 16/28 complete
+placements pass. Per-shape placement counts are 2/7, 0/7, 7/7 and 7/7 respectively.
+The large-cube failures remain visible; this is not hardware validation.
+[Browse all 28 scenes](control/sim/runs/geometry-heldout-28-01/index.html).
